@@ -2,7 +2,7 @@
 
 Season stats for every wrestler on the Sacred Heart men's wrestling roster: record without forfeits, falls, tech falls, majors, decisions, bonus rate, how often each guy gets pinned, and team points per match. Built for our coaching staff by a wrestler on the team.
 
-**Live dashboard:** LINK_GOES_HERE
+**Live dashboard:** [shu-wrestling-stats.streamlit.app](https://shu-wrestling-stats.streamlit.app)
 
 ## What's in it
 
