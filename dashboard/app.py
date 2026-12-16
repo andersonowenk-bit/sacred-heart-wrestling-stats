@@ -159,20 +159,21 @@ for r in view.itertuples():
     rows.append(
         f'<tr class="{"none" if none else ""}"><td>{escape(r.wrestler)}<span class="yr">{escape(r.year)}</span></td>'
         f'<td>{escape(str(r.weights))}</td>'
+        f'<td class="big">{rec}</td><td class="{cls("wins", r, "")}">{nf}</td>'
         f'<td class="num">{"" if none else r.total_matches}</td>'
         f'<td class="{cls("total_wins", r, "num big")}">{"" if none else r.total_wins}</td>'
         f'<td class="{cls("falls", r)}">{"" if none else r.falls}</td>'
         f'<td class="{cls("tech_falls", r)}">{"" if none else r.tech_falls}</td>'
         f'<td class="{cls("takedowns", r)}">{td(r)}</td>'
-        f'<td class="big">{rec}</td><td class="{cls("wins", r, "")}">{nf}</td>'
         f'<td class="{cls("win_pct", r)}">{fmt(r.win_pct, "%")}</td>'
         f'<td class="{cls("majors", r)}">{"" if none else r.majors}</td>'
         f'<td class="{cls("decisions", r)}">{"" if none else r.decisions}</td>'
         f'<td class="{cls("bonus_pct", r)}">{fmt(r.bonus_pct, "%")}</td>'
         f'<td class="{cls("td_per_match", r)}">{fmt(r.td_per_match)}</td></tr>')
 st.markdown(f"""<div class="scroll"><table class="rk wide"><thead><tr><th>Wrestler</th><th>Wt</th>
+<th>Record</th><th>No forfeits</th>
 <th class="num">Matches</th><th class="num">Wins</th><th class="num">Pins</th><th class="num">Tech</th><th class="num">TDs</th>
-<th>Record</th><th>No forfeits</th><th class="num">Win %</th><th class="num">Major</th><th class="num">Dec</th>
+<th class="num">Win %</th><th class="num">Major</th><th class="num">Dec</th>
 <th class="num">Bonus %</th><th class="num">TD/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note"><span class="crown"></span>The crown marks the team leader in that stat, with ties all shown. Percentages and
 per-match stats only count wrestlers with at least {MIN_MATCHES} matches. Matches, Wins and Record count forfeits, like an
