@@ -1,0 +1,79 @@
+# Match scoring from FloWrestling's bout panel (Results > Team > Sacred Heart > each bout), 2026 Journeymen Collegiate Classic.
+# bout|top wrestler|top team|bottom wrestler|bottom team|winner side|transcript entries|takedowns top|takedowns bottom|escapes top|escapes bottom|reversals top|reversals bottom|nearfalls top|nearfalls bottom|points top|points bottom|unlabeled point entries
+# Points are the points shown on scoring moves; penalty and riding time points aren't itemized, so they can differ from the final score.
+# Unlabeled point entries: points entered without naming the move (+3, +4, or a -3 correction). Penalty +1 and +2 entries aren't counted here.
+# Forfeits (2177, 2237, 3123) have no scoring.
+2004|Dylan Barrett|Clarion|Lucas Loffredo|Sacred Heart|top|18|6|0|0|5|1|0|0|0|20|5|0
+2007|Michael Baker|Sacred Heart|Charlie Colantonio|Franklin & Marshall|bottom|4|0|2|1|0|0|0|0|1|1|9|0
+2018|Francis Burke|Franklin & Marshall|Anthony Cadicina|Sacred Heart|top|17|5|0|0|4|1|0|0|0|19|4|0
+2020|Braedon Goes|Harvard|Solomon Soriente|Sacred Heart|bottom|10|1|2|2|0|0|1|0|0|5|8|0
+2023|Jackson Herman|Liu|Joe Clem|Sacred Heart|top|10|1|0|1|2|0|0|0|0|5|2|0
+2026|Jake Samuels|Sacred Heart|Luca Stefanelli|Cornell|top|10|1|1|2|2|0|0|0|0|6|5|0
+2033|Lorenzo Zacarese|Sacred Heart|Armani McCann|Liu|bottom|12|0|6|3|1|0|0|0|0|3|19|0
+2036|Joe Tornambe|Sacred Heart|George Jones|NC State|bottom|8|0|3|1|1|0|0|0|0|1|11|0
+2040|Luke Geleta|Binghamton|Antonio Jimenez|Sacred Heart|top|9|4|0|1|2|0|0|1|0|17|2|0
+2041|Connor MacDonald|Sacred Heart|Nathan Rose|Bloomsburg|bottom|13|0|4|2|1|1|1|0|1|4|18|0
+2042|Alexander Ortiz|Franklin & Marshall|Jack DiBenedetto|Sacred Heart|top|11|4|0|2|1|0|0|1|0|17|1|0
+2043|Dylan Zenion|Hofstra|Anthony Mann|Sacred Heart|bottom|11|1|2|1|2|0|0|0|0|4|9|0
+2047|Logan Shugar|Sacred Heart|Cole Albert|Franklin & Marshall|bottom|11|0|5|3|0|0|0|0|1|3|19|0
+2048|Eric Aldefer|Bloomsburg|Owen Anderson|Sacred Heart|top|5|3|0|0|2|0|0|0|0|9|2|0
+2050|Nicholas Mackland-Rivera|Sacred Heart|Oliver Phillips|Navy|bottom|9|0|2|1|0|0|1|0|0|1|8|0
+2053|Jaxon Torres|Sacred Heart|Aaron Stewart|Illinois|bottom|9|0|4|3|0|0|0|0|2|3|18|0
+2057|David Ogunsanya|Cornell|Jack Rowland|Sacred Heart|top|8|3|0|0|3|0|0|0|0|9|3|0
+2059|Caden Judice|Lock Haven|Nolan Hook|Sacred Heart|top|7|1|1|1|0|1|0|2|0|12|3|0
+2063|Nate Blanchette|Rutgers-UNATT|Lucas Gutierez|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+2068|Lucas Loffredo|Sacred Heart|DeLoach Koa|Davidson|bottom|16|0|7|5|0|0|0|0|1|5|23|0
+2076|Scotty Moreau|Columbia|Nicky Desisto|Sacred Heart|bottom|7|0|2|2|1|0|0|0|0|2|7|0
+2083|Anthony Cadicina|Sacred Heart|Jaiden Lee|Harvard|top|8|1|0|0|0|0|0|0|0|8|0|0
+2085|Solomon Soriente|Sacred Heart|Branden Rozanski|Liu|bottom|7|0|0|0|1|0|0|0|0|0|1|0
+2087|Joe Clem|Sacred Heart|Kiyan Simon|Davidson|top|9|1|0|0|2|0|0|0|0|3|4|0
+2101|Ryder Yoshitake|Cornell|Joe Tornambe|Sacred Heart|top|10|4|0|1|2|0|0|1|0|17|2|0
+2105|Antonio Jimenez|Sacred Heart|Ryder Kolat|Navy|bottom|9|0|2|1|1|0|0|0|0|2|8|0
+2106|Marc Maurath|Columbia|Connor MacDonald|Sacred Heart|top|13|3|0|1|2|1|0|0|0|13|2|0
+2107|Jack DiBenedetto|Sacred Heart|Abe Amoako|Lock Haven|bottom|10|0|3|1|1|0|0|0|2|1|18|0
+2108|Anthony Mann|Sacred Heart|Jordan Brown|Binghamton|bottom|15|0|5|4|1|0|0|0|2|4|20|0
+2113|Owen Anderson|Sacred Heart|Peyton Park|Navy|bottom|2|0|1|0|0|0|0|0|1|0|7|0
+2115|Jeremy Pitcock|Columbia|Nicholas Mackland-Rivera|Sacred Heart|top|10|1|0|0|0|1|0|1|0|12|0|0
+2122|Jack Rowland|Sacred Heart|Charlie Lussier|Duke|bottom|2|0|1|0|0|0|0|0|1|0|5|0
+2123|Matt Arndt|Lock Haven|Anthony Totta|Sacred Heart|top|12|6|0|1|3|0|0|0|0|19|3|0
+2124|Nolan Hook|Sacred Heart|Gavin Cole|Navy|bottom|11|0|4|2|0|0|1|0|2|2|18|0
+2128|Lucas Gutierez|Sacred Heart|Tyler Shea|Franklin & Marshall|bottom|9|0|2|1|0|0|1|0|1|1|12|0
+2134|Lucas Loffredo|Sacred Heart|Carter Shin|Harvard|bottom|1|0|1|0|0|0|0|0|0|0|3|0
+2137|Michael Baker|Sacred Heart|Mason Shirk|Davidson|bottom|5|0|3|2|0|0|0|0|0|2|9|0
+2141|Sean Willcox|NC State|Nicky Desisto|Sacred Heart|top|8|2|0|1|1|0|0|3|0|19|1|0
+2153|Joe Clem|Sacred Heart|Jack Campbell|NC State|bottom|13|1|4|2|2|0|0|0|0|5|15|0
+2156|Jake Samuels|Sacred Heart|Deraney Jack|Liu|top|15|7|0|0|6|0|0|0|0|22|6|0
+2163|Lorenzo Zacarese|Sacred Heart|Will Sakoutis|Columbia|bottom|14|0|7|5|1|0|0|0|0|5|22|0
+2166|Nick Vafiadis|Navy|Joe Tornambe|Sacred Heart|top|2|1|0|0|0|0|0|0|0|3|0|0
+2180|Billy Templeton|Franklin & Marshall|Nicholas Mackland-Rivera|Sacred Heart|top|7|2|0|1|0|0|0|0|0|8|0|0
+2188|Tyler Fromm|Franklin & Marshall|Anthony Totta|Sacred Heart|top|15|6|0|1|4|0|0|0|0|19|4|0
+2196|Logan Shugar|Sacred Heart|Easton Doster|Rutgers|bottom|6|0|1|0|0|0|1|0|3|0|17|0
+2201|Logan Shugar|Sacred Heart|Jonny O'Brien|Lock Haven|bottom|4|0|1|0|0|0|0|0|3|0|15|0
+2210|Michael Baker|Sacred Heart|Bribritzer Nick|Liu|bottom|3|0|1|0|0|0|0|0|0|0|3|0
+2212|Nicky Desisto|Sacred Heart|Billy Townson|Rutgers-UNATT|bottom|3|0|2|1|0|0|0|0|0|1|6|0
+2218|Raymond Adams|Duke|Anthony Cadicina|Sacred Heart|top|14|7|0|0|5|0|0|0|0|21|5|0
+2221|Laudan Henery|Hofstra|Solomon Soriente|Sacred Heart|top|9|0|0|2|0|0|0|0|0|4|0|0
+2234|Antonio Jimenez|Sacred Heart|Connor MacDonald|Sacred Heart|bottom|7|1|0|0|0|0|2|0|1|3|8|0
+2236|Abe Amoako|Lock Haven|Anthony Mann|Sacred Heart|bottom|4|0|1|0|1|0|0|0|0|0|4|0
+2240|Owen Anderson|Sacred Heart|Charlie Scanlan|Columbia|bottom|9|0|3|1|1|0|1|0|0|1|13|0
+2241|Jake Samuels|Sacred Heart|Spear Gorelick|Davidson|bottom|7|0|2|1|1|0|0|0|0|1|8|0
+2246|Danny Dacey|Bloomsburg|Jack Rowland|Sacred Heart|top|7|3|0|0|1|0|0|2|0|15|1|0
+2255|Brett Barbush|Lock Haven|Lucas Gutierez|Sacred Heart|top|2|1|0|0|0|0|0|0|0|3|0|0
+2264|Mac Calavitta|Cornell|Lorenzo Zacarese|Sacred Heart|top|4|1|0|0|0|0|0|3|0|13|0|0
+2270|Jaxon Torres|Sacred Heart|Collin Lutz|Duke|top|14|4|0|1|4|0|0|1|0|16|4|0
+3005|Kyle Scott|Virginia Tech|Dom Kraemer|Sacred Heart|top|13|6|0|0|5|0|0|1|0|23|5|0
+3009|Aman Khalil|Sacred Heart|Michael Spielman|Harvard|bottom|7|0|2|1|1|0|0|0|0|1|8|0
+3023|Mulhern James|Liu|Sam Henry|Sacred Heart|top|6|1|0|1|1|0|0|0|0|4|1|0
+3026|Whitehead Melvin|Liu|Connor White|Sacred Heart|top|9|1|0|1|1|0|0|1|0|9|1|0
+3033|Dom Kraemer|Sacred Heart|Tavio Hoose|Lehigh|bottom|8|0|3|1|1|0|0|0|1|1|14|0
+3037|Michael Spielman|Harvard|Peter Stathis|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+3038|Aman Khalil|Sacred Heart|Michael Taheny|Navy|top|10|1|2|0|1|2|0|0|0|8|7|0
+3052|Brody Rebuck|Lock Haven|Sam Henry|Sacred Heart|top|6|2|0|1|1|0|0|1|0|11|1|0
+3054|Connor White|Sacred Heart|Reid Hiltunen|Appalachian State|bottom|11|0|3|1|0|0|1|0|1|1|15|0
+3065|Michael Taheny|Navy|Peter Stathis|Sacred Heart|top|6|2|0|0|1|0|0|3|0|18|1|0
+3066|Aman Khalil|Sacred Heart|Carson Crace|Cornell|bottom|7|0|3|1|1|0|0|0|0|1|10|0
+3080|Dom Iaquinto|Navy|Sam Henry|Sacred Heart|top|6|1|0|1|1|0|0|0|0|4|1|0
+3085|Carson Crace|Cornell|Peter Stathis|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+3091|Aman Khalil|Sacred Heart|Peter Stathis|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+3108|Dom Kraemer|Sacred Heart|Leo Varga|Franklin & Marshall|bottom|5|0|1|0|0|0|1|0|1|0|9|0
+2182A|Jaxon Torres|Sacred Heart|Mason Wagner|Lehigh|bottom|11|0|5|3|1|0|0|0|1|3|18|0

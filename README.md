@@ -1,19 +1,19 @@
 # Sacred Heart Wrestling Stats
 
-Season stats for every wrestler on the Sacred Heart men's wrestling roster: record without forfeits, falls, tech falls, majors, decisions, bonus rate, how often each guy gets pinned, and team points per match. Built for our coaching staff by a wrestler on the team.
+Season stats for every wrestler on the Sacred Heart men's wrestling roster: record with and without forfeits, falls, tech falls, majors, decisions, bonus rate, takedowns, how often each guy gets pinned, and team points per match. Built for our coaching staff by a wrestler on the team.
 
 **Live dashboard:** [shu-wrestling-stats.streamlit.app](https://shu-wrestling-stats.streamlit.app)
 
 ## What's in it
 
-- Every wrestler on the 2026-27 roster, with their record, win %, wins by fall, tech fall, major and decision, bonus %, times pinned, and net team points per match.
+- Every wrestler on the 2026-27 roster, with their record (with and without forfeits), win %, wins by fall, tech fall, major and decision, bonus %, takedowns scored and given up, times pinned, and net team points per match.
 - A page for each wrestler with how he won, how he lost, and every match he's wrestled this season.
 - The dual meet results, with links to the box scores.
 - Downloads of the full stats table and every bout as CSV files.
 
 ## How results count
 
-- Forfeits are left out of records and every rate. Each wrestler's forfeit wins and losses are listed in their own column.
+- Each wrestler's record counts forfeits, like an official record. A second column shows the record from matches actually wrestled, and win %, bonus % and the other rates use only those matches.
 - Double forfeits don't count for anyone.
 - Injury defaults and DQs are real results and do count.
 - Bonus % is bonus wins (falls, tech falls, majors) divided by matches, the same way WrestleStat shows it.
@@ -26,7 +26,9 @@ Season stats for every wrestler on the Sacred Heart men's wrestling roster: reco
 - **Tournaments:** FloWrestling results (Results, Team tab, Sacred Heart, Text layout), pasted into `data/raw/flo/<event_id>.txt`.
 - **Roster:** sacredheartpioneers.com, in `data/roster.csv`.
 
-Takedowns aren't published by any of these sites, so that column stays empty until they're logged by hand in `data/takedowns.csv` (one row per wrestler per match: `event_id,wrestler,opponent,td_for,td_against`). Once a row is in, the dashboard picks it up.
+- **Takedowns, escapes, reversals, near falls:** FloWrestling's match scoring. Clicking a bout on an event's Results page opens a panel with every scoring move. Those counts are saved per bout in `data/raw/flo_scoring/<event_id>.txt`.
+
+Takedowns are only counted for tournament bouts, since the duals weren't scored on FloWrestling. Two Big Red bouts are left out because the scorer entered points without naming the move (+3, +4), so takedowns can't be told apart from near falls. Dual takedowns can be added by hand in `data/takedowns.csv` (`event_id,wrestler,opponent,td_for,td_against`) if someone logs them from film.
 
 Open tournaments that guys enter unattached aren't included, only events on the team schedule.
 

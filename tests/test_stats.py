@@ -53,7 +53,8 @@ def test_forfeits_stay_out_of_the_record():
     assert (g.falls, g.tech_falls, g.majors, g.decisions) == (2, 0, 2, 2)
     assert round(g.bonus_pct, 1) == 44.4
     o = S.loc["Owen Anderson"]
-    assert rec("Owen Anderson") == "0-6" and o.record_with_forfeits == "1-6" and o.pinned == 4
+    assert o.record == "1-6" and rec("Owen Anderson") == "0-6" and o.pinned == 4
+    assert S.loc["Jack DiBenedetto"].record == "0-9"
 
 
 def test_injury_default_and_dq_count_as_losses():
@@ -67,3 +68,23 @@ def test_team_numbers():
     assert t["teammate_bouts"] == 5
     # Team record vs other teams + bouts between teammates = every counted individual result.
     assert t["wins"] + t["losses"] + 2 * t["teammate_bouts"] == int(S.matches.sum())
+
+
+def test_takedowns_come_from_flo_scoring_for_tournament_bouts():
+    real = M[~M.how.isin(["FOR", "DFF"])]
+    tourn = real[real.kind == "tournament"]
+    unscored = tourn[tourn.td_for.isna()]
+    # Only the two Big Red bouts where the scorer entered points without naming the move.
+    assert sorted(unscored.bout) == ["159", "63"]
+    assert real[real.kind == "dual"].td_for.isna().all()
+    assert M[M.how == "FOR"].td_for.isna().all()
+
+
+def test_takedown_totals():
+    g = S.loc["Brendan Gilchrist"]
+    assert (g.takedowns, g.takedowns_allowed, g.td_matches) == (6, 12, 4)
+    o = S.loc["Owen Anderson"]
+    assert (o.takedowns, o.takedowns_allowed, o.td_matches) == (0, 11, 6)
+    # A bout between teammates gives one wrestler's takedowns to the other as takedowns allowed.
+    a = M[(M.bout == "31") & (M.event_id == "2026-11-22-big-red")].set_index("wrestler")
+    assert a.loc["Jack DiBenedetto", "td_for"] == a.loc["Connor MacDonald", "td_against"]

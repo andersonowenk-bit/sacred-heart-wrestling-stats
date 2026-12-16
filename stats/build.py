@@ -14,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from stats.parse import parse_file
+from stats import scoring
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -21,7 +22,8 @@ FLO = DATA / "raw" / "flo"
 OUT = DATA / "matches.csv"
 
 COLUMNS = ["event_id", "date", "event", "kind", "weight", "round", "bout", "wrestler", "opponent",
-           "opponent_team", "result", "how", "shu_pts", "opp_pts", "time", "note", "source"]
+           "opponent_team", "result", "how", "shu_pts", "opp_pts", "time", "note", "source",
+           "td_for", "td_against", "esc_for", "esc_against", "rev_for", "rev_against", "nf_for", "nf_against"]
 HOWS = {"FALL", "TF", "MD", "DEC", "FOR", "INJ", "DQ", "DFF"}
 
 
@@ -83,11 +85,43 @@ def build() -> pd.DataFrame:
     df["source"] = df.event_id.map(events.source)
     for col in ("shu_pts", "opp_pts"):
         df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
+    df = add_scoring(df, names)
     # Match order inside an event: round number for pool and round-robin events, bout number for brackets.
     rnd = df["round"].str.extract(r"(?:RR Rnd|Round) (\d+)")[0].astype(float).fillna(0)
     bout = pd.to_numeric(df.bout.str.extract(r"(\d+)")[0], errors="coerce").fillna(0)
     df = df.assign(_r=rnd, _b=bout).sort_values(["date", "event_id", "wrestler", "_r", "_b"], kind="stable")
     return df[COLUMNS].reset_index(drop=True)
+
+
+def add_scoring(df: pd.DataFrame, names: dict) -> pd.DataFrame:
+    """Attach takedowns and other scoring moves to each bout that has them."""
+    sc = scoring.per_wrestler(names)
+    df = df.merge(sc.drop(columns="scored_win"), on=["event_id", "bout", "wrestler"], how="left")
+    man = scoring.manual()
+    if len(man):
+        df = df.merge(man, on=["event_id", "wrestler", "opponent"], how="left")
+        df["td_for"] = df.td_for.fillna(df.manual_td_for)
+        df["td_against"] = df.td_against.fillna(df.manual_td_against)
+        df = df.drop(columns=["manual_td_for", "manual_td_against"])
+    for col in COLUMNS[-8:]:
+        df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
+    return df
+
+
+def scoring_problems(df: pd.DataFrame) -> list[str]:
+    """Every Flo scoring line must match a bout, and the winner must agree with the result."""
+    problems = []
+    sc = scoring.per_wrestler(aliases())
+    keyed = df.set_index(["event_id", "bout", "wrestler"])
+    for r in sc.itertuples():
+        key = (r.event_id, r.bout, r.wrestler)
+        if key not in keyed.index:
+            problems.append(f"Scoring for bout {r.bout} ({r.wrestler}) at {r.event_id} has no matching result")
+            continue
+        result = keyed.loc[key, "result"]
+        if (result == "W") != r.scored_win:
+            problems.append(f"Bout {r.bout} at {r.event_id}: Flo's scoring panel and the result disagree on who won")
+    return problems
 
 
 def check(df: pd.DataFrame) -> list[str]:
@@ -102,6 +136,7 @@ def check(df: pd.DataFrame) -> list[str]:
         problems.append(f"Unknown result type(s): {sorted(bad)}")
     if bad := set(df.result) - {"W", "L", "NC"}:
         problems.append(f"Result must be W, L or NC: {sorted(bad)}")
+    problems += scoring_problems(df)
     dup = df[df.duplicated(["event_id", "wrestler", "opponent", "round", "bout"], keep=False)]
     for r in dup.itertuples():
         problems.append(f"Duplicate bout: {r.event_id} {r.wrestler} vs {r.opponent}")

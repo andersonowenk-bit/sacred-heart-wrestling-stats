@@ -1,7 +1,8 @@
 """Season stats for every wrestler on the roster, and for the team.
 
 How results count:
-  - Forfeits (FOR) are left out of the record and every rate. They're shown on their own.
+  - Each wrestler's record counts forfeits, like an official record. A second record leaves them out.
+  - Win %, bonus % and every other rate leave forfeits out, since nobody wrestled.
   - Double forfeits (DFF) count for no one.
   - Injury defaults (INJ) and disqualifications (DQ) are real results and count.
   - Bonus wins are falls, tech falls and major decisions.
@@ -16,18 +17,15 @@ DUAL_POINTS = {"FALL": 6, "INJ": 6, "DQ": 6, "FOR": 6, "TF": 5, "MD": 4, "DEC": 
 BONUS = {"FALL", "TF", "MD"}
 
 
+SCORING = ["td_for", "td_against", "esc_for", "esc_against", "rev_for", "rev_against", "nf_for", "nf_against"]
+
+
 def load_matches() -> pd.DataFrame:
     path = DATA / "matches.csv"
     df = pd.read_csv(path, dtype={"bout": str}) if path.exists() else build()
-    for col in ("shu_pts", "opp_pts"):
+    for col in ("shu_pts", "opp_pts", *SCORING):
         df[col] = pd.to_numeric(df[col], errors="coerce")
     return df
-
-
-def load_takedowns() -> pd.DataFrame:
-    td = pd.read_csv(DATA / "takedowns.csv")
-    return td.groupby("wrestler")[["td_for", "td_against"]].sum() if len(td) else pd.DataFrame(
-        columns=["td_for", "td_against"])
 
 
 def pct(n, d):
@@ -36,7 +34,6 @@ def pct(n, d):
 
 def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
     roster = load_roster()
-    td = load_takedowns()
     rows = []
     for r in roster.itertuples():
         m = matches[matches.wrestler == r.name]
@@ -52,14 +49,18 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
         fw = m[(m.how == "FOR") & (m.result == "W")]
         fl = m[(m.how == "FOR") & (m.result == "L")]
         weights = sorted(m.weight.unique())
-        td_for = td.td_for.get(r.name) if r.name in td.index else None
-        td_against = td.td_against.get(r.name) if r.name in td.index else None
+        scored_moves = real.dropna(subset=["td_for"])
+        td_n = len(scored_moves)
         rows.append({
             "wrestler": r.name,
             "year": r.year,
             "weights": "/".join(str(w) for w in weights) or r.roster_weight,
             "main_weight": int(m.weight.mode().iloc[0]) if len(m) else None,
             "matches": n,
+            "record": f"{len(wins) + len(fw)}-{len(losses) + len(fl)}",
+            "total_wins": len(wins) + len(fw),
+            "total_losses": len(losses) + len(fl),
+            "record_no_forfeits": f"{len(wins)}-{len(losses)}",
             "wins": len(wins),
             "losses": len(losses),
             "win_pct": pct(len(wins), n),
@@ -88,10 +89,15 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
                                  f"{(real.kind.eq('tournament') & real.result.eq('L')).sum()}",
             "forfeit_wins": len(fw),
             "forfeit_losses": len(fl),
-            "record_with_forfeits": f"{len(wins) + len(fw)}-{len(losses) + len(fl)}",
-            "takedowns": None if td_for is None else int(td_for),
-            "takedowns_allowed": None if td_against is None else int(td_against),
-            "td_per_match": round(td_for / n, 2) if td_for is not None and n else None,
+            "td_matches": td_n,
+            "takedowns": int(scored_moves.td_for.sum()) if td_n else None,
+            "takedowns_allowed": int(scored_moves.td_against.sum()) if td_n else None,
+            "td_per_match": round(scored_moves.td_for.sum() / td_n, 2) if td_n else None,
+            "td_allowed_per_match": round(scored_moves.td_against.sum() / td_n, 2) if td_n else None,
+            "escapes": int(scored_moves.esc_for.sum()) if td_n else None,
+            "reversals": int(scored_moves.rev_for.sum()) if td_n else None,
+            "near_falls": int(scored_moves.nf_for.sum()) if td_n else None,
+            "near_falls_allowed": int(scored_moves.nf_against.sum()) if td_n else None,
         })
     return pd.DataFrame(rows)
 
@@ -119,6 +125,9 @@ def team_stats(matches: pd.DataFrame) -> dict:
         "decisions": int((wins.how == "DEC").sum()),
         "bonus_pct": pct(int(wins.how.isin(BONUS).sum()), len(outside)),
         "times_pinned": int(((outside.result == "L") & (outside.how == "FALL")).sum()),
+        "td_bouts": int(outside.td_for.notna().sum()),
+        "takedowns": int(outside.td_for.sum()),
+        "takedowns_allowed": int(outside.td_against.sum()),
         "teammate_bouts": len(intra) // 2,
         "through": matches.date.max(),
     }
@@ -128,6 +137,6 @@ if __name__ == "__main__":
     m = load_matches()
     s = wrestler_stats(m)
     cols = ["wrestler", "weights", "wins", "losses", "win_pct", "falls", "tech_falls", "majors",
-            "decisions", "bonus_pct", "net_team_pts_per_match", "record_with_forfeits"]
+            "decisions", "bonus_pct", "net_team_pts_per_match", "record"]
     print(s[s.matches > 0].sort_values(["wins", "win_pct"], ascending=False)[cols].to_string(index=False))
     print(team_stats(m))

@@ -1,0 +1,75 @@
+# Match scoring from FloWrestling's bout panel (Results > Team > Sacred Heart > each group > each bout), Big Red Invitational.
+# bout|top wrestler|top team|bottom wrestler|bottom team|winner side|transcript entries|takedowns top|takedowns bottom|escapes top|escapes bottom|reversals top|reversals bottom|nearfalls top|nearfalls bottom|points top|points bottom|unlabeled point entries
+# Points are the points shown on scoring moves; penalty and riding time points aren't itemized, so they can differ from the final score.
+# Unlabeled point entries: points entered without naming the move (+3, +4, or a -3 correction). Those bouts can't be split into takedowns, so they count as not scored. Penalty +1 and +2 entries aren't counted here.
+# "?" means the bout panel didn't show the opponent's team. Forfeits (87, 171, 238, 249, 258, 270, 272) and the double forfeit (269) have no scoring.
+21|Lucas Gutierez|Sacred Heart|Karl Ludwig|?|bottom|8|0|3|2|0|0|0|0|2|2|16|0
+33|Jack Rowland|Sacred Heart|Rex Bryson|?|bottom|1|0|1|0|0|0|0|0|0|0|3|0
+71|Jake Samuels|Sacred Heart|Khimari Manns|?|bottom|10|0|2|0|0|0|0|0|3|0|17|0
+72|Antonio Jiminez|Sacred Heart|Titus Howell|?|bottom|9|0|3|1|1|0|0|0|2|1|17|0
+73|Nolan Hook|Sacred Heart|Max Nevlin|?|bottom|6|0|1|0|0|0|0|0|4|0|15|0
+76|Lucas Gutierez|Sacred Heart|Trent True|?|bottom|5|0|1|0|0|0|1|0|2|0|13|0
+90|Owen Anderson|Sacred Heart|Nik Blake|?|bottom|1|0|1|0|0|0|0|0|0|0|3|0
+91|Jack DiBenedetto|Sacred Heart|Patrick Grimsey|?|bottom|1|0|1|0|0|0|0|0|0|0|3|0
+92|Anthony Totta|Sacred Heart|Tyson Rakers|?|bottom|7|0|2|0|1|0|0|0|0|0|8|0
+93|Jack Rowland|Sacred Heart|Chris Nocca|?|bottom|5|0|1|0|0|0|1|0|0|0|5|0
+104|Lucas Loffredo|Sacred Heart|Cullen Edwards|?|bottom|1|0|1|0|0|0|0|0|0|0|3|0
+138|Jake Samuels|Sacred Heart|Titus Howell|?|bottom|10|1|2|3|2|0|0|0|0|6|8|0
+139|Antonio Jiminez|Sacred Heart|Sam Ewing|?|bottom|2|0|1|0|0|0|0|0|1|0|7|0
+140|Nolan Hook|Sacred Heart|Marco Albanese|?|bottom|3|0|2|1|0|0|0|0|0|1|6|0
+157|Owen Anderson|Sacred Heart|Patrick Grimsey|?|bottom|8|0|3|2|0|0|1|0|0|2|11|0
+158|Connor MacDonald|Sacred Heart|Nik Blake|?|bottom|11|0|4|2|0|0|1|0|0|2|15|0
+159|Anthony Totta|Sacred Heart|Chris Nocca|?|bottom|17|0|4|0|1|0|0|0|0|3|15|2
+196|Corey Iannucci|Sacred Heart|Gunner Chambers|?|bottom|10|0|3|0|1|0|0|0|1|0|15|0
+205|Jake Samuels|Sacred Heart|Sam Ewing|?|bottom|13|0|6|3|1|0|0|0|0|3|19|0
+207|Nolan Hook|Sacred Heart|Dominic Frontino|?|bottom|10|0|4|1|1|0|0|0|1|1|17|0
+210|Lucas Gutierez|Sacred Heart|Nate Moore|?|bottom|3|0|1|0|0|0|0|0|1|0|7|0
+225|Jack DiBenedetto|Sacred Heart|Nik Blake|?|bottom|2|0|1|0|0|0|0|0|1|0|7|0
+226|Anthony Totta|Sacred Heart|Rex Bryson|?|bottom|11|0|2|0|1|0|0|0|0|0|7|0
+227|Jack Rowland|Sacred Heart|Tyson Rakers|?|bottom|14|1|3|2|3|0|0|0|0|5|12|0
+235|Lorenzo Zacarese|Sacred Heart|Thomas Stofka|?|bottom|13|0|7|6|0|0|0|0|0|6|21|0
+271|Connor MacDonald|Sacred Heart|Patrick Grimsey|?|bottom|15|0|6|4|1|0|0|0|0|4|19|0
+8|Jaxon Joy|Cornell|Anthony Mann|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+15|Ryan Ferrara|Binghamton|Anthony Cadicina|Sacred Heart|top|8|2|0|0|0|0|0|3|0|16|0|0
+19|Jake Samuels|Sacred Heart|Antonio Jiminez|Sacred Heart|top|9|2|0|1|3|0|0|0|0|7|3|0
+25|Riley McPherson|Brown|Connor White|Sacred Heart|top|16|6|0|1|3|0|0|0|0|20|3|0
+28|Ryan Hartung|Binghamton|Will Schmitt|Sacred Heart|top|12|3|0|1|1|0|0|2|0|18|1|0
+30|Talan Mizenko|Clarion|Solomon Soriente|Sacred Heart|top|7|1|1|2|1|0|0|0|0|5|4|0
+31|Jack DiBenedetto|Sacred Heart|Connor MacDonald|Sacred Heart|bottom|14|1|3|1|1|0|1|0|2|4|19|0
+38|Magnus Bibla|Buffalo|Sam Henry|Sacred Heart|top|9|3|0|1|1|0|0|0|0|10|1|0
+50|Jordan Brown|Binghamton|Anthony Mann|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+62|Daniel Goodwin|George Mason|Corey Iannucci|Sacred Heart|top|12|2|0|1|1|0|0|0|0|9|1|0
+63|Bryce Schnelzer|Clarion|Michael Baker|Sacred Heart|top|6|0|0|0|0|0|0|0|0|10|1|3
+64|Ky Szewczyk|Clarion|Nicky Desisto|Sacred Heart|bottom|9|1|2|2|0|0|0|0|0|5|6|0
+67|Abraham Pomeroy|Brown|Anthony Cadicina|Sacred Heart|top|14|6|0|1|4|0|0|0|0|19|4|0
+83|Jack MacDonald|Buffalo|Connor White|Sacred Heart|top|12|2|0|0|0|1|0|2|0|16|0|0
+85|Ryan Hartung|Binghamton|Solomon Soriente|Sacred Heart|top|6|1|0|1|0|0|0|0|0|4|0|0
+96|Matt Furman|Cornell|Aj DiGiovanni|Sacred Heart|top|10|4|0|1|1|0|0|1|0|17|1|0
+98|Hadrian Duncan|Brown|Sam Henry|Sacred Heart|top|9|2|1|2|0|0|0|0|1|8|7|0
+101|Tyler Roark|Buffalo|Lorenzo Zacarese|Sacred Heart|top|2|1|0|0|0|0|0|0|0|3|0|0
+102|Carson Crace|Cornell|Peter Stathis|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+116|Dj McGee|George Mason|Anthony Mann|Sacred Heart|top|9|3|0|1|1|0|0|2|0|18|1|0
+128|Dylan Barrett|Clarion|Corey Iannucci|Sacred Heart|top|13|3|0|0|2|1|0|0|0|13|2|0
+130|Bryce Schnelzer|Clarion|Nicky Desisto|Sacred Heart|top|10|2|3|2|1|0|0|0|0|8|10|0
+131|Ky Szewczyk|Clarion|Michael Baker|Sacred Heart|top|10|2|0|0|0|1|0|2|0|13|0|0
+133|Jacob Hanlon|Binghamton|Anthony Cadicina|Sacred Heart|top|3|2|0|0|0|0|0|0|0|6|0|0
+149|James Bechter|Brown|Connor White|Sacred Heart|top|4|1|0|0|0|0|0|3|0|15|0|0
+153|Joseph Knackstedt|Cornell|Will Schmitt|Sacred Heart|top|11|4|0|0|1|0|0|1|0|15|1|0
+164|Ioannis Drapaniotis|Buffalo|Aj DiGiovanni|Sacred Heart|top|11|3|0|1|2|0|0|0|0|11|2|0
+166|Luke Rasmussen|South Dakota State|Sam Henry|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+167|Robert Buchheit|Clarion|Lorenzo Zacarese|Sacred Heart|top|13|6|0|1|4|0|0|0|0|19|4|0
+170|Kaleb Jackson|Brown|Peter Stathis|Sacred Heart|top|8|3|0|1|0|0|0|2|0|17|0|0
+184|Luke Geleta|Binghamton|Anthony Mann|Sacred Heart|top|18|6|0|0|6|1|0|0|0|21|6|0
+201|Mason Rohr|Buffalo|Anthony Cadicina|Sacred Heart|top|9|4|0|0|1|0|0|1|0|16|1|0
+204|Fin Nadeau|Binghamton|Antonio Jiminez|Sacred Heart|top|14|7|0|0|5|0|0|0|0|21|5|0
+217|Carson Neely|Clarion|Connor White|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+220|Joseph Knackstedt|Cornell|Solomon Soriente|Sacred Heart|top|8|2|0|1|2|0|0|0|0|7|2|0
+221|Talan Mizenko|Clarion|Will Schmitt|Sacred Heart|top|6|0|0|1|0|0|0|1|0|6|0|0
+224|Owen Anderson|Sacred Heart|Connor MacDonald|Sacred Heart|bottom|4|0|0|0|0|0|2|0|0|0|4|0
+231|Nevin Mattessich|Brown|Aj DiGiovanni|Sacred Heart|top|6|1|0|0|0|0|0|4|0|16|0|0
+233|Alex Hamrick|Brown|Sam Henry|Sacred Heart|top|10|0|0|0|1|1|0|0|0|3|1|0
+237|Cooper Roscosky|Buffalo|Peter Stathis|Sacred Heart|top|7|2|0|1|0|0|0|2|0|15|0|0
+256|Geoffrey Whelan|George Mason|Anthony Cadicina|Sacred Heart|top|12|4|0|1|1|0|0|1|0|17|1|0
+257|Fin Nadeau|Binghamton|Jake Samuels|Sacred Heart|top|12|3|0|1|2|0|0|0|0|11|2|0
+260|Gabe Lilly|Clarion|Lucas Gutierez|Sacred Heart|top|5|2|0|1|0|0|1|1|0|10|2|0
+266|Rudy Wagner|George Mason|Connor White|Sacred Heart|top|6|1|0|0|0|0|0|4|0|16|0|0

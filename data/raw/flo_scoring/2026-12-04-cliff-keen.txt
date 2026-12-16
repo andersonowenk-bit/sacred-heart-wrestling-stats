@@ -1,0 +1,27 @@
+# Match scoring from FloWrestling's bout panel (Results > Team > Sacred Heart > each bout), 2026 Cliff Keen Las Vegas Invitational.
+# bout|top wrestler|top team|bottom wrestler|bottom team|winner side|transcript entries|takedowns top|takedowns bottom|escapes top|escapes bottom|reversals top|reversals bottom|nearfalls top|nearfalls bottom|points top|points bottom|unlabeled point entries
+# Points are the points shown on scoring moves; penalty and riding time points aren't itemized, so they can differ from the final score.
+# Unlabeled point entries: points entered without naming the move (+3, +4, or a -3 correction). Penalty +1 and +2 entries aren't counted here.
+1009|James Garcia|Franklin & Marshall|Austin Zimmerman|Sacred Heart|top|14|5|0|1|3|0|0|0|0|18|3|0
+1019|Liam Neitzel|South Dakota State|Anthony Clem|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
+1038|William DeKraker|Northwestern|Joe Clem|Sacred Heart|top|9|4|0|1|2|0|0|1|0|17|2|0
+1051|John Sheehy|Sacred Heart|Carson Weber|Ohio|bottom|8|0|2|1|0|0|1|0|1|1|13|0
+1064|Felix Lettini|Sacred Heart|Arment Waltenbaugh|Air Force|top|8|2|0|1|1|0|0|0|0|8|1|0
+1074|Jack DiBenedetto|Sacred Heart|Dominic Frontino|Brown|bottom|6|0|2|0|1|0|0|0|2|0|12|0
+1084|Jayden D'Ambrosio|Sacred Heart|Gunner Filipowicz|Army|bottom|3|0|2|1|0|0|0|0|0|1|6|0
+1096|Henry Downing|Sacred Heart|Matthew Furman|Cornell|bottom|9|0|3|1|1|0|0|0|0|1|12|0
+1110|Kevin Taylor|Sacred Heart|Andrew Reall|Brown|bottom|10|0|4|2|1|0|0|0|1|2|17|0
+1119|Brendan Gilchrist|Sacred Heart|Dominic Burgett|Purdue|top|11|4|0|0|4|0|0|0|0|13|4|0
+1140|Koda Holeman|Cal Poly|Austin Zimmerman|Sacred Heart|top|12|5|0|0|4|0|0|1|0|19|4|0
+1152|Anthony Clem|Sacred Heart|Manuel Saldate|Oregon State|bottom|10|0|4|1|1|0|0|0|1|1|17|0
+1169|Joe Clem|Sacred Heart|Derek Barrows|Wyoming|bottom|9|0|2|0|1|0|0|0|1|0|12|0
+1190|Jaxon Joy|Cornell|Felix Lettini|Sacred Heart|top|15|4|0|0|4|1|0|1|0|19|4|0
+1229|Henry Downing|Sacred Heart|Joshua Cordio|Air Force|bottom|5|0|1|0|0|0|0|0|4|0|16|0
+1242|Matthew Kubas|Northwestern|Kevin Taylor|Sacred Heart|top|12|4|0|1|2|0|0|0|0|15|2|0
+1246|Cade Ziola|Nebraska|Brendan Gilchrist|Sacred Heart|top|11|5|0|1|3|0|0|1|0|18|3|0
+1285|John Sheehy|Sacred Heart|Jacob Brya|Northern Illinois|bottom|8|0|3|0|1|0|0|0|0|0|11|0
+1292|Rawson Iwanicki|Columbia|Felix Lettini|Sacred Heart|top|9|2|0|1|3|0|0|0|0|7|3|0
+1300|Jack DiBenedetto|Sacred Heart|Jagger French|Cal Poly|bottom|2|0|1|0|0|0|0|0|1|0|7|0
+1306|Jayden D'Ambrosio|Sacred Heart|Brody Conley|West Virginia|bottom|6|0|2|1|1|0|0|0|1|1|11|0
+1336|Brody Kline|Franklin & Marshall|Brendan Gilchrist|Sacred Heart|bottom|9|1|2|2|1|0|0|0|0|5|7|0
+2080|Cy Kruse|Cornell|Brendan Gilchrist|Sacred Heart|top|13|6|0|1|4|0|0|0|0|19|4|0
