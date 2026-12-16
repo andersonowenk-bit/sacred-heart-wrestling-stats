@@ -2,7 +2,8 @@
 
 How results count:
   - Each wrestler's record counts forfeits, like an official record. A second record leaves them out.
-  - Win %, bonus % and every other rate leave forfeits out, since nobody wrestled.
+  - Win % comes from that record, forfeits included.
+  - Bonus % and every other rate leave forfeits out, since nobody wrestled.
   - Double forfeits (DFF) count for no one.
   - Injury defaults (INJ) and disqualifications (DQ) are real results and count.
   - Bonus wins are falls, tech falls and major decisions.
@@ -63,7 +64,8 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
             "record_no_forfeits": f"{len(wins)}-{len(losses)}",
             "wins": len(wins),
             "losses": len(losses),
-            "win_pct": pct(len(wins), n),
+            "win_pct": pct(len(wins) + len(fw), n + len(fw) + len(fl)),
+            "win_pct_no_forfeits": pct(len(wins), n),
             "falls": int(won.get("FALL", 0)),
             "tech_falls": int(won.get("TF", 0)),
             "majors": int(won.get("MD", 0)),

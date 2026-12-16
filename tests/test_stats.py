@@ -54,6 +54,7 @@ def test_forfeits_stay_out_of_the_record():
     assert round(g.bonus_pct, 1) == 44.4
     o = S.loc["Owen Anderson"]
     assert o.record == "1-6" and rec("Owen Anderson") == "0-6" and o.pinned == 4
+    assert o.win_pct == 14.3 and o.win_pct_no_forfeits == 0
     assert S.loc["Jack DiBenedetto"].record == "0-9"
 
 

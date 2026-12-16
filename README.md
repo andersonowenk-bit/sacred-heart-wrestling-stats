@@ -13,7 +13,7 @@ Season stats for every wrestler on the Sacred Heart men's wrestling roster: reco
 
 ## How results count
 
-- Each wrestler's record counts forfeits, like an official record. A second column shows the record from matches actually wrestled, and win %, bonus % and the other rates use only those matches.
+- Each wrestler's record counts forfeits, like an official record. Win % comes from that record. A second column shows the record from matches actually wrestled, and bonus % and the other rates use only those matches.
 - Double forfeits don't count for anyone.
 - Injury defaults and DQs are real results and do count.
 - Bonus % is bonus wins (falls, tech falls, majors) divided by matches, the same way WrestleStat shows it.

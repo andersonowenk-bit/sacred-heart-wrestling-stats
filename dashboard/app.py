@@ -147,8 +147,8 @@ st.markdown(f"""<div class="scroll"><table class="rk wide"><thead><tr><th>Wrestl
 <th class="num">Win %</th><th class="num">Falls</th><th class="num">Tech</th><th class="num">Major</th>
 <th class="num">Dec</th><th class="num">Bonus %</th><th class="num">Net/match</th>
 <th class="num">TDs</th><th class="num">TD/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<p class="note">Record counts forfeits, like an official record. No forfeits is the record from matches actually
-wrestled, and Win %, Bonus % and the other rates use only those. Bonus % is falls, tech falls and majors
+<p class="note">Record counts forfeits, like an official record. Win % comes from that record. No forfeits is the record from
+matches actually wrestled, and Bonus % and the other rates use only those. Bonus % is falls, tech falls and majors
 divided by matches. Net/match is dual team points scored minus team points given up, per match
 (fall 6, tech 5, major 4, decision 3). TDs are takedowns scored and given up, from FloWrestling's match scoring for tournament bouts.
 Dual meets aren't scored there, so they aren't counted.</p>""",
@@ -192,7 +192,7 @@ st.markdown(f"""<div class="card"><div>
 <div class="name">{escape(pick)}</div>
 <div class="meta">{escape(s.year)} &nbsp; Weight {escape(str(s.weights))}</div>
 <div class="rec"><span style="color:{GREEN}">{s.total_wins}</span><span style="color:#C9D1DB">-</span><span style="color:{RED}">{s.total_losses}</span></div>
-<div class="meta">Without forfeits {s.record_no_forfeits} ({fmt(s.win_pct, "%") or "0%"})<br>
+<div class="meta">{fmt(s.win_pct, "%") or "0%"} wins. Without forfeits {s.record_no_forfeits}<br>
 Duals {s.dual_record} &nbsp; Tournaments {s.tournament_record}<br>Forfeits {s.forfeit_wins}-{s.forfeit_losses}</div></div>
 <div><div class="ratios">
 <div><div class="v">{s.falls}</div><div class="k">Falls</div></div>
