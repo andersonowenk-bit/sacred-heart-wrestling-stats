@@ -101,10 +101,12 @@ st.markdown('<div class="tiles">'
 
 # ---------------------------------------------------------------- wrestler table
 st.markdown("<h2>Every wrestler</h2>", unsafe_allow_html=True)
-SORTS = {"Wins": ["total_wins", "wins", "win_pct"], "Matches": ["total_matches", "total_wins"],
-         "Pins": ["falls", "wins"], "Tech falls": ["tech_falls", "wins"], "Takedowns": ["takedowns", "td_per_match"],
-         "Takedowns per match": ["td_per_match", "takedowns"], "Win %": ["win_pct", "wins"],
-         "Bonus %": ["bonus_pct", "wins"], "Weight": ["main_weight"]}
+# Highest first for every stat. Ties go to the guy with more wins, then fewer losses, so a 0-2 sits above a 0-9,
+# and anyone with no matches goes to the bottom.
+SORTS = {"Wins": ["total_wins", "wins"], "Matches": ["total_matches", "total_wins"],
+         "Pins": ["falls", "total_wins"], "Tech falls": ["tech_falls", "total_wins"],
+         "Takedowns": ["takedowns", "td_per_match"], "Takedowns per match": ["td_per_match", "takedowns"],
+         "Win %": ["win_pct", "total_wins"], "Bonus %": ["bonus_pct", "total_wins"], "Weight": ["main_weight"]}
 c1, c2, c3 = st.columns([1.6, 1.4, 1.4])
 sort_by = c1.selectbox("Sort by", list(SORTS))
 weight_opts = ["All weights"] + [str(w) for w in sorted(matches.weight.unique())]
@@ -118,8 +120,13 @@ if min_matches == "At least 1 match":
     view = view[view.matches >= 1]
 elif min_matches == "At least 5 matches":
     view = view[view.matches >= 5]
-keys = SORTS[sort_by]
-view = view.sort_values(keys, ascending=sort_by == "Weight", na_position="last", kind="stable")
+if sort_by == "Weight":
+    view = view.sort_values(["main_weight", "wrestler"], na_position="last", kind="stable")
+else:
+    view = view.assign(_played=view.total_matches > 0)
+    keys = ["_played"] + SORTS[sort_by] + ["total_wins", "total_losses", "wrestler"]
+    keys = list(dict.fromkeys(keys))  # drop repeats, keep order
+    view = view.sort_values(keys, ascending=[False] * (len(keys) - 2) + [True, True], na_position="last", kind="stable")
 
 
 def fmt(v, suffix=""):
