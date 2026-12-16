@@ -17,7 +17,7 @@ from stats.build import DATA
 from stats.compute import MIN_MATCHES, leaders, load_matches, team_stats, wrestler_stats
 
 st.set_page_config(page_title="Sacred Heart Wrestling Stats", layout="wide")
-RED, GREEN, NAVY, GRAY, GOLD = "#C8102E", "#00843D", "#14284B", "#8A94A3", "#F5D06F"
+RED, GREEN, NAVY, GRAY = "#C8102E", "#00843D", "#14284B", "#8A94A3"
 HOW = {"FALL": "Fall", "TF": "Tech fall", "MD": "Major", "DEC": "Decision", "FOR": "Forfeit",
        "INJ": "Injury default", "DQ": "DQ", "DFF": "Double forfeit"}
 
@@ -43,8 +43,9 @@ table.rk.wide td:first-child, table.rk.wide th:first-child {{ position: sticky; 
 table.rk td.big {{ font-family: 'Barlow Condensed', sans-serif; font-size: 1.12rem; font-weight: 600; }}
 table.rk td.num, table.rk th.num {{ text-align: right; }}
 table.rk tr.none td {{ color: {GRAY}; }}
-table.rk td.lead {{ background: {GOLD}; font-weight: 700; }}
-.gold {{ display: inline-block; width: .8rem; height: .8rem; background: {GOLD}; border-radius: 2px; vertical-align: -1px; }}
+table.rk td.lead {{ font-weight: 700; }}
+table.rk td.lead::before, .crown {{ content: ""; display: inline-block; width: 1.15rem; height: .9rem; margin-right: .3rem;
+  vertical-align: -1px; background: no-repeat center/contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'><path fill='%23D9A400' stroke='%238A6A00' stroke-width='.8' stroke-linejoin='round' d='M2 13 4 3l5 5 3-7 3 7 5-5 2 10z'/><rect x='2' y='14.3' width='20' height='2.7' rx='.6' fill='%23D9A400' stroke='%238A6A00' stroke-width='.8'/></svg>"); }}
 .yr {{ color: {GRAY}; font-size: .85rem; margin-left: .3rem; }}
 .dot {{ display: inline-block; width: 1.25rem; height: 1.25rem; line-height: 1.25rem; margin-right: 4px;
   text-align: center; color: #fff; font-size: .72rem; font-weight: 600; border-radius: 2px; }}
@@ -160,7 +161,7 @@ st.markdown(f"""<div class="scroll"><table class="rk wide"><thead><tr><th>Wrestl
 <th class="num">Win %</th><th class="num">Falls</th><th class="num">Tech</th><th class="num">Major</th>
 <th class="num">Dec</th><th class="num">Bonus %</th><th class="num">Net/match</th>
 <th class="num">TDs</th><th class="num">TD/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<p class="note"><span class="gold"></span> Gold is the team leader in that stat, with ties all shown. Percentages and
+<p class="note"><span class="crown"></span>The crown marks the team leader in that stat, with ties all shown. Percentages and
 per-match stats only count wrestlers with at least {MIN_MATCHES} matches. Record counts forfeits, like an official record. Win % comes from that record. No forfeits is the record from
 matches actually wrestled, and Bonus % and the other rates use only those. Bonus % is falls, tech falls and majors
 divided by matches. Net/match is dual team points scored minus team points given up, per match
