@@ -105,16 +105,11 @@ def test_team_numbers():
 def test_takedowns_cover_every_logged_bout():
     real = M[~M.how.isin(["FOR", "DFF"])]
     unlogged = real[real.td_for.isna()]
-    # The Hofstra dual was never logged move by move. The rest have points entered without a move name
-    # (+3, +4) or a correction that could undo a takedown, so they can't be counted.
+    # The Hofstra dual was never logged move by move, and one Bridgeport bout has no log at all.
     assert set(unlogged[unlogged.event_id == "2026-10-31-hofstra"].wrestler) == set(
         real[real.event_id == "2026-10-31-hofstra"].wrestler)
     others = unlogged[unlogged.event_id != "2026-10-31-hofstra"]
-    assert sorted(zip(others.event_id, others.bout)) == [
-        ("2026-11-21-bridgeport-open", "137"), ("2026-11-21-bridgeport-open", "52"),
-        ("2026-11-22-big-red", "159"), ("2026-11-22-big-red", "63"),
-        ("2026-12-12-nassau-open", "1033"), ("2026-12-12-nassau-open", "1054"),
-        ("2026-12-12-nassau-open", "1088"), ("2026-12-12-nassau-open", "1232")]
+    assert sorted(zip(others.event_id, others.bout)) == [("2026-11-21-bridgeport-open", "52")]
     assert M[M.how == "FOR"].td_for.isna().all()
 
 
@@ -129,7 +124,7 @@ def test_logged_moves_add_up_to_the_final_score():
         # Every logged bout's moves add up to Flo's final score; the only problems are unnamed points.
         assert not bouts.problems.str.contains("add up").any(), event_id
         checked += len(bouts)
-    assert checked == 96
+    assert checked == 98
     # A penalty logged on the side that committed it goes to the other wrestler.
     c = tally("t.TD3 b.E1 b.[Penalty 1]1 b.S b.E1 t.S b.RT1", "4", "3")
     assert (c["td_top"], c["pts_top"], c["pts_bottom"], c["problems"]) == (1, 4, 3, [])
@@ -142,13 +137,29 @@ def test_logged_moves_add_up_to_the_final_score():
     assert tally("t.TD3", "5", "0")["problems"]
 
 
+def test_messy_points_on_the_other_side_dont_hide_our_takedowns():
+    def td(event_id, bout):
+        return M[(M.event_id == event_id) & (M.bout == bout)].td_for.iloc[0]
+    # All the unnamed points belong to the opponent, so our guy's count is known.
+    assert td("2026-12-12-nassau-open", "1033") == 0       # Tyler Hildebrandt
+    assert td("2026-11-21-bridgeport-open", "137") == 0    # Josias Daniels
+    assert td("2026-11-22-big-red", "63") == 0             # Michael Baker
+    # Worked out from the order of the points (data/takedowns.csv says how for each one).
+    assert td("2026-12-12-nassau-open", "1232") == 6       # Anthony Clem
+    assert td("2026-12-12-nassau-open", "1088") == 2       # John Hildebrandt
+    assert td("2026-12-12-nassau-open", "1054") == 1       # Nolan Hook
+    assert td("2026-11-22-big-red", "159") == 1            # Anthony Totta
+    hand = pd.read_csv("data/takedowns.csv")
+    assert hand.how.str.len().gt(40).all()  # every hand entry explains itself
+
+
 def test_takedown_totals():
     g = S.loc["Brendan Gilchrist"]
     assert (g.takedowns, g.td_matches, g.td_missing) == (16, 8, 1)  # every match but the Hofstra dual
     o = S.loc["Owen Anderson"]
     assert (o.takedowns, o.td_matches, o.td_missing) == (0, 6, 0)
     t = team_stats(M)
-    assert (t["takedowns"], t["td_bouts"], t["bouts"]) == (137, 251, 269)
+    assert (t["takedowns"], t["td_bouts"], t["bouts"]) == (147, 258, 269)
     # A bout between teammates gives one wrestler's takedowns to the other as takedowns allowed.
     a = M[(M.bout == "31") & (M.event_id == "2026-11-22-big-red")].set_index("wrestler")
     assert a.loc["Jack DiBenedetto", "td_for"] == a.loc["Connor MacDonald", "td_against"]
@@ -165,7 +176,7 @@ def test_team_leaders():
     lead = leaders(wrestler_stats(M))
     assert lead["total_wins"] == {"Brendan Gilchrist"}
     assert lead["total_matches"] == {"Anthony Clem"}  # 13, forfeits included like the record
-    assert lead["takedowns"] == {"Brendan Gilchrist"}
+    assert lead["takedowns"] == {"Anthony Clem"}
     # TD/match needs 5 logged matches.
     assert lead["td_per_match"] == {"AJ Falcone"} and S.loc["AJ Falcone"].td_matches >= 5
     assert lead["tech_falls"] == {"Anthony Clem"}

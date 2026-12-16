@@ -34,14 +34,16 @@ Takedowns come from FloWrestling's move-by-move log of each match (click a bout 
 - `data/raw/flo_scoring/<event_id>.txt`: counts per bout for the Journeymen, Big Red and Cliff Keen tournaments.
 - `data/raw/flo_transcripts/<event_id>.txt`: every scoring move, in order, for the duals and opens. `stats/scoring.py` counts them.
 
-A bout's takedowns are only used when they can be trusted. Points entered without a move name that could be a takedown or a near fall (+3, +4), or a correction big enough to take back a takedown, leave the bout out. Every log that's used adds up to the final score Flo shows.
+A wrestler's takedowns in a bout are only used when they can be trusted. Each wrestler's side of the log is judged on its own: points entered without a move name that could be a takedown or a near fall (+3, +4), or a correction big enough to take back a takedown, leave that side out, and every side that's used adds up to the final score Flo shows. Since the site shows takedowns scored, a mess on the opponent's side doesn't cost our guy his count.
 
-Right now 251 of the 269 bouts against other teams have takedowns. Not covered:
+A few Sacred Heart sides were messy but could be worked out from the order of the points. A match starts neutral, so a first +3 is a takedown; an escape right after means the other guy was on top. Those are in `data/takedowns.csv`, each with a note saying how it was worked out (Clem and Hook at the Nassau Open, John Hildebrandt at the Nassau Open, Totta at Big Red).
+
+Right now 258 of the 269 bouts against other teams have takedowns. Not covered:
 
 - The Hofstra dual. Flo has its results but no move-by-move log, and neither school's box score lists takedowns.
-- Two Big Red bouts, four Nassau Open bouts and one Bridgeport Open bout, where the scorer entered points without naming the move. The other Bridgeport bout has no log.
+- Josias Daniels vs Jaxsen Bailey at the Bridgeport Open, which has no log.
 
-On the site, a `*` next to a wrestler's takedowns means some of his matches aren't covered, and takedowns per match only divides by the matches that are. Takedowns for a missing match can be added by hand in `data/takedowns.csv` (`event_id,wrestler,opponent,td_for,td_against`) if someone logs them from film.
+On the site, a `*` next to a wrestler's takedowns means some of his matches aren't covered, and takedowns per match only divides by the matches that are. Takedowns for a missing match can be added to `data/takedowns.csv` (`event_id,wrestler,opponent,td_for,td_against,how`) if someone counts them from film.
 
 ## Add new results
 

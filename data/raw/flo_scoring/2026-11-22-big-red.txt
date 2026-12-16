@@ -1,7 +1,7 @@
 # Match scoring from FloWrestling's bout panel (Results > Team > Sacred Heart > each group > each bout), Big Red Invitational.
 # bout|top wrestler|top team|bottom wrestler|bottom team|winner side|transcript entries|takedowns top|takedowns bottom|escapes top|escapes bottom|reversals top|reversals bottom|nearfalls top|nearfalls bottom|points top|points bottom|unlabeled point entries
 # Points are the points shown on scoring moves; penalty and riding time points aren't itemized, so they can differ from the final score.
-# Unlabeled point entries: points entered without naming the move (+3, +4, or a -3 correction). Those bouts can't be split into takedowns, so they count as not scored. Penalty +1 and +2 entries aren't counted here.
+# Unlabeled point entries: points entered without naming the move (+3, +4, or a -3 correction). Bouts 63 and 159 had these, so they were re-read move by move and moved to data/raw/flo_transcripts/2026-11-22-big-red.txt. Penalty +1 and +2 entries aren't counted here.
 # "?" means the bout panel didn't show the opponent's team. Forfeits (87, 171, 238, 249, 258, 270, 272) and the double forfeit (269) have no scoring.
 21|Lucas Gutierez|Sacred Heart|Karl Ludwig|?|bottom|8|0|3|2|0|0|0|0|2|2|16|0
 33|Jack Rowland|Sacred Heart|Rex Bryson|?|bottom|1|0|1|0|0|0|0|0|0|0|3|0
@@ -19,7 +19,6 @@
 140|Nolan Hook|Sacred Heart|Marco Albanese|?|bottom|3|0|2|1|0|0|0|0|0|1|6|0
 157|Owen Anderson|Sacred Heart|Patrick Grimsey|?|bottom|8|0|3|2|0|0|1|0|0|2|11|0
 158|Connor MacDonald|Sacred Heart|Nik Blake|?|bottom|11|0|4|2|0|0|1|0|0|2|15|0
-159|Anthony Totta|Sacred Heart|Chris Nocca|?|bottom|17|0|4|0|1|0|0|0|0|3|15|2
 196|Corey Iannucci|Sacred Heart|Gunner Chambers|?|bottom|10|0|3|0|1|0|0|0|1|0|15|0
 205|Jake Samuels|Sacred Heart|Sam Ewing|?|bottom|13|0|6|3|1|0|0|0|0|3|19|0
 207|Nolan Hook|Sacred Heart|Dominic Frontino|?|bottom|10|0|4|1|1|0|0|0|1|1|17|0
@@ -39,7 +38,6 @@
 38|Magnus Bibla|Buffalo|Sam Henry|Sacred Heart|top|9|3|0|1|1|0|0|0|0|10|1|0
 50|Jordan Brown|Binghamton|Anthony Mann|Sacred Heart|top|1|1|0|0|0|0|0|0|0|3|0|0
 62|Daniel Goodwin|George Mason|Corey Iannucci|Sacred Heart|top|12|2|0|1|1|0|0|0|0|9|1|0
-63|Bryce Schnelzer|Clarion|Michael Baker|Sacred Heart|top|6|0|0|0|0|0|0|0|0|10|1|3
 64|Ky Szewczyk|Clarion|Nicky Desisto|Sacred Heart|bottom|9|1|2|2|0|0|0|0|0|5|6|0
 67|Abraham Pomeroy|Brown|Anthony Cadicina|Sacred Heart|top|14|6|0|1|4|0|0|0|0|19|4|0
 83|Jack MacDonald|Buffalo|Connor White|Sacred Heart|top|12|2|0|0|0|1|0|2|0|16|0|0

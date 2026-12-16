@@ -181,9 +181,9 @@ official record, and Win % comes from that record. No forfeits is the record fro
 the other rates use only those. Bonus % is pins, tech falls and majors divided by matches. Records include opens, even
 when a wrestler entered unattached.</p>
 <p class="note">TDs are takedowns scored, counted from FloWrestling's move-by-move log of each match. {team['td_bouts']} of
-the {team['bouts']} bouts against other teams have a log. The Hofstra dual was never logged, and a few bouts are left out
-because the scorer entered points without saying what they were for. <b>*</b> means some of his matches aren't logged
-(hover to see how many), and TD/match only divides by the matches that are.</p>""",
+the {team['bouts']} bouts against other teams are counted. The Hofstra dual and one Bridgeport Open match were never
+logged. In a few logs the scorer typed points without naming the move; those were worked out from the order of the points.
+<b>*</b> means some of his matches aren't logged (hover to see how many), and TD/match only divides by the matches that are.</p>""",
             unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- one wrestler

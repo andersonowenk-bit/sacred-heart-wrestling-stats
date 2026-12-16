@@ -1,1 +1,5 @@
-event_id,wrestler,opponent,td_for,td_against
+event_id,wrestler,opponent,td_for,td_against,how
+2026-12-12-nassau-open,Anthony Clem,Jeremy Villator,6,,"Flo log: Villator got a takedown, then Clem got +3 and Villator -3, and Villator escaped right after, so Clem was on top: the scorer gave Clem's takedown to the wrong guy and fixed it. 5 named takedowns + that one."
+2026-12-12-nassau-open,John Hildebrandt,Jacob Tan,2,,"Flo log: Hildebrandt +3, Tan +1, Hildebrandt +3, Tan +1, then the pin at 1:43. The match starts neutral, so the first +3 is a takedown. Tan's +1 has no stalling or penalty entry (every penalty at this event has one), so it's an escape, back to neutral, and the second +3 is a takedown too."
+2026-12-12-nassau-open,Nolan Hook,Gavin Pych,1,,"Flo log, period 1: Pych takedown, Hook +1 (escape), Pych takedown, Hook +3, then Pych -3 and an escape by Pych. Hook couldn't score 3 from the bottom, and Pych escaped right after, so the second takedown was Hook's and the scorer fixed it. Period 2 Hook only has escapes."
+2026-11-22-big-red,Anthony Totta,Chris Nocca,1,,"Flo log, period 2: Nocca got a takedown, then Nocca -3 and Totta +3, then Nocca's next point is an escape, so Totta was on top: the scorer gave Totta's takedown to Nocca and fixed it."

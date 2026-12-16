@@ -59,7 +59,7 @@ def tally(moves: str, top_score: str, bottom_score: str) -> dict:
     pts = {"top": 0, "bottom": 0}      # everything that changes the score
     penalty = {"top": 0, "bottom": 0}  # +1 and +2 entered without a move name: penalty points
     fixes = {"top": [], "bottom": []}  # corrections like -1 or -4
-    problems = []
+    problems = []  # (side, why)
     tokens = TOKEN.findall(moves)
     if " ".join(tokens) != moves.strip():
         raise ValueError(f"Can't read moves {moves!r}")
@@ -85,23 +85,27 @@ def tally(moves: str, top_score: str, bottom_score: str) -> dict:
             n = int(m["raw"])
             pts[side] += n
             if n >= 3:
-                problems.append(f"{side} has {m['raw']} with no move name (a takedown or a near fall?)")
+                problems.append((side, f"{side} has {m['raw']} with no move name (a takedown or a near fall?)"))
             elif n > 0:
                 penalty[side] += n
             else:
                 fixes[side].append(-n)
         elif val:
-            problems.append(f"{side} has {val} points for {m['raw']!r}")
+            problems.append((side, f"{side} has {val} points for {m['raw']!r}"))
     for side in ("top", "bottom"):
         # A correction of 3 or more could be taking back a takedown, unless penalty points cover it.
         if sum(fixes[side]) >= 3 and sum(fixes[side]) > penalty[side]:
-            problems.append(f"{side} has corrections of {sum(fixes[side])} that could undo a takedown")
+            problems.append((side, f"{side} has corrections of {sum(fixes[side])} that could undo a takedown"))
     final = {"top": top_score, "bottom": bottom_score}
     for side in ("top", "bottom"):
         if str(final[side]).isdigit() and pts[side] != int(final[side]):
-            problems.append(f"{side}'s moves add up to {pts[side]}, but the score is {final[side]}")
+            problems.append((side, f"{side}'s moves add up to {pts[side]}, but the score is {final[side]}"))
     c["pts_top"], c["pts_bottom"] = pts["top"], pts["bottom"]
-    c["problems"] = problems
+    # Each wrestler's own moves are judged on their own: a mess on the other side of the log doesn't change
+    # how many takedowns this side scored, as long as this side's moves are clean and add up.
+    c["bad_top"] = sum(1 for s, _ in problems if s == "top")
+    c["bad_bottom"] = sum(1 for s, _ in problems if s == "bottom")
+    c["problems"] = [why for _, why in problems]
     return c
 
 
@@ -139,8 +143,8 @@ def read_transcripts(path: Path, on_roster=None) -> pd.DataFrame:
         rows.append({"bout": r["bout"], "top": r["top"], "top_team": r["top_team"], "bottom": r["bottom"],
                      "bottom_team": r["bottom_team"], "winner": winner, "entries": len(TOKEN.findall(r["moves"])),
                      **{k: c[k] for k in FIELDS[7:17]}, "unlabeled": len(c["problems"]),
-                     "problems": "; ".join(c["problems"])})
-    return pd.DataFrame(rows, columns=FIELDS + ["problems"])
+                     "bad_top": c["bad_top"], "bad_bottom": c["bad_bottom"], "problems": "; ".join(c["problems"])})
+    return pd.DataFrame(rows, columns=FIELDS + ["bad_top", "bad_bottom", "problems"])
 
 
 def all_bouts(on_roster=None) -> list[tuple[str, pd.DataFrame]]:
@@ -162,19 +166,23 @@ def per_wrestler(aliases: dict, on_roster=None) -> pd.DataFrame:
                 row = {"event_id": event_id, "bout": r.bout, "wrestler": aliases.get(name, name),
                        "scored_win": r.winner == me}
                 # A scorer sometimes enters points without naming the move (+3, +4, or a -3 correction).
-                # Those bouts can't be split into takedowns and near falls, so they count as not scored.
-                # A plain +1 is a penalty point and doesn't change the moves.
-                known = r.unlabeled == 0
+                # Those can't be split into takedowns and near falls, so that side counts as not scored.
+                # Transcript files say which side the mess is on; the older count files don't, so there
+                # the whole bout counts as not scored.
+                mine_ok = getattr(r, f"bad_{me}", r.unlabeled) == 0
+                theirs_ok = getattr(r, f"bad_{them}", r.unlabeled) == 0
                 for m in MOVES:
-                    row[f"{m}_for"] = getattr(r, f"{m}_{me}") if known else None
-                    row[f"{m}_against"] = getattr(r, f"{m}_{them}") if known else None
+                    row[f"{m}_for"] = getattr(r, f"{m}_{me}") if mine_ok else None
+                    row[f"{m}_against"] = getattr(r, f"{m}_{them}") if theirs_ok else None
                 out.append(row)
     cols = ["event_id", "bout", "wrestler", "scored_win"] + [f"{m}_{s}" for m in MOVES for s in ("for", "against")]
     return pd.DataFrame(out, columns=cols)
 
 
 def manual() -> pd.DataFrame:
-    """Takedowns logged by hand (for duals or anything Flo didn't score)."""
+    """Takedowns entered by hand: counted from film, or worked out from the order of a messy Flo log.
+    Each row says how in its "how" column. They only fill in bouts that have no clean count."""
     path = DATA / "takedowns.csv"
     td = pd.read_csv(path, dtype={"event_id": str, "wrestler": str, "opponent": str})
+    td = td[["event_id", "wrestler", "opponent", "td_for", "td_against"]]
     return td.rename(columns={"td_for": "manual_td_for", "td_against": "manual_td_against"})

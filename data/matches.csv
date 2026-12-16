@@ -140,7 +140,7 @@ event_id,date,event,kind,weight,round,bout,wrestler,opponent,opponent_team,resul
 2026-11-14-davidson,2026-11-14,at Davidson,dual,141,Dual,,John Hildebrandt,Cody Trevino,Davidson,L,DEC,3,7,,,https://sacredheartpioneers.com/news/2026/11/14/mens-wrestling-mens-wrestling-drops-road-dual-at-davidson,1,1,0,2,0,0,0,0
 2026-11-14-davidson,2026-11-14,at Davidson,dual,197,Dual,,Kevin Taylor,Dylan Smith,Davidson,L,DEC,1,4,,,https://sacredheartpioneers.com/news/2026/11/14/mens-wrestling-mens-wrestling-drops-road-dual-at-davidson,0,1,1,1,0,0,0,0
 2026-11-21-bridgeport-open,2026-11-21,Bridgeport Open,open,149,Champ. Round 2,52,Josias Daniels,Jaxsen Bailey,Unattached,L,FALL,,,3:13,,https://www.flowrestling.org/events/16417161/results,,,,,,,,
-2026-11-21-bridgeport-open,2026-11-21,Bridgeport Open,open,149,Cons. Round 3,137,Josias Daniels,Landan Gray,Johnson & Wales,L,FALL,,,3:40,,https://www.flowrestling.org/events/16417161/results,,,,,,,,
+2026-11-21-bridgeport-open,2026-11-21,Bridgeport Open,open,149,Cons. Round 3,137,Josias Daniels,Landan Gray,Johnson & Wales,L,FALL,,,3:40,,https://www.flowrestling.org/events/16417161/results,0,,0,,0,,0,
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,184,Round 1,96,AJ DiGiovanni,Matt Furman,Cornell,L,TF,1,17,5:32,,https://www.flowrestling.org/events/16386818/results,0,4,1,1,0,0,0,1
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,184,Round 2,164,AJ DiGiovanni,Ioannis Drapaniotis,Buffalo,L,MD,2,11,,,https://www.flowrestling.org/events/16386818/results,0,3,2,1,0,0,0,0
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,184,Round 3,231,AJ DiGiovanni,Nevin Mattessich,Brown,L,TF,0,16,2:13,,https://www.flowrestling.org/events/16386818/results,0,1,0,0,0,0,0,4
@@ -155,7 +155,7 @@ event_id,date,event,kind,weight,round,bout,wrestler,opponent,opponent_team,resul
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,157,Round 4,184,Anthony Mann,Luke Geleta,Binghamton,L,TF,6,21,6:19,,https://www.flowrestling.org/events/16386818/results,0,6,6,0,0,1,0,0
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,157,Round 5,249,Anthony Mann,Wesley Barnes,Clarion,W,FOR,,,,,https://www.flowrestling.org/events/16386818/results,,,,,,,,
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,165,Round 2,92,Anthony Totta,Tyson Rakers,George Mason,L,MD,0,8,,,https://www.flowrestling.org/events/16386818/results,0,2,0,1,0,0,0,0
-2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,165,Round 3,159,Anthony Totta,Chris Nocca,Brown,L,MD,3,13,,,https://www.flowrestling.org/events/16386818/results,,,,,,,,
+2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,165,Round 3,159,Anthony Totta,Chris Nocca,Brown,L,MD,3,13,,,https://www.flowrestling.org/events/16386818/results,1,,,,,,,
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,165,Round 4,226,Anthony Totta,Rex Bryson,Buffalo,L,FALL,,,4:23,,https://www.flowrestling.org/events/16386818/results,0,2,0,1,0,0,0,0
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,165,Round 5,272,Anthony Totta,John Rowland,Sacred Heart,W,FOR,,,,,https://www.flowrestling.org/events/16386818/results,,,,,,,,
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,157,Round 1,19,Antonio Jimenez,Jake Samuels,Sacred Heart,L,DEC,3,7,,,https://www.flowrestling.org/events/16386818/results,0,2,3,1,0,0,0,0
@@ -198,7 +198,7 @@ event_id,date,event,kind,weight,round,bout,wrestler,opponent,opponent_team,resul
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,125,Round 1,104,Lucas Loffredo,Cullen Edwards,Buffalo,L,FALL,,,1:08,,https://www.flowrestling.org/events/16386818/results,0,1,0,0,0,0,0,0
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,125,Round 2,171,Lucas Loffredo,Kai Napadow Baquero,Cornell,L,FOR,,,,,https://www.flowrestling.org/events/16386818/results,,,,,,,,
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,125,Round 3,238,Lucas Loffredo,Scotty Fuller,George Mason,L,FOR,,,,,https://www.flowrestling.org/events/16386818/results,,,,,,,,
-2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,133,Round 1,63,Michael Baker,Bryce Schnelzer,Clarion,L,FALL,,,3:25,,https://www.flowrestling.org/events/16386818/results,,,,,,,,
+2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,133,Round 1,63,Michael Baker,Bryce Schnelzer,Clarion,L,FALL,,,3:25,,https://www.flowrestling.org/events/16386818/results,0,,0,,0,,0,
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,133,Round 2,131,Michael Baker,Ky Szewczyk,Clarion,L,MD,1,13,,,https://www.flowrestling.org/events/16386818/results,0,2,0,0,0,1,0,2
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,133,Round 1,64,Nicky Desisto,Ky Szewczyk,Clarion,W,DEC,6,5,,,https://www.flowrestling.org/events/16386818/results,2,1,0,2,0,0,0,0
 2026-11-22-big-red,2026-11-22,Big Red Invitational,tournament,133,Round 2,130,Nicky Desisto,Bryce Schnelzer,Clarion,L,FALL,,,6:11,,https://www.flowrestling.org/events/16386818/results,3,2,1,2,0,0,0,0
@@ -264,22 +264,22 @@ event_id,date,event,kind,weight,round,bout,wrestler,opponent,opponent_team,resul
 2026-12-06-patriot-open,2026-12-06,Patriot Open,open,149,Consi of 16 #1,195,Joe Tornambe,Nick Vafiadis,Navy,L,TF,1,16,3:42,,https://www.flowrestling.org/events/16151286/results,0,3,1,0,0,0,0,2
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Champ. Round 1,1040,Anthony Clem,Phillip Divino,Hunter,W,TF,17,1,6:16,,https://www.flowrestling.org/events/16410552/results,3,0,1,1,0,0,2,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Champ. Round 2,1094,Anthony Clem,Aiden Meeks,Fairmont State,W,TF,15,0,5:24,,https://www.flowrestling.org/events/16410552/results,2,0,0,0,0,0,2,0
-2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Quarterfinal,1232,Anthony Clem,Jeremy Villator,Nassau CC,W,TF,21,5,2:43,,https://www.flowrestling.org/events/16410552/results,,,,,,,,
+2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Quarterfinal,1232,Anthony Clem,Jeremy Villator,Nassau CC,W,TF,21,5,2:43,,https://www.flowrestling.org/events/16410552/results,6,,,,,,,
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Semifinal,1305,Anthony Clem,Michael Holmes,East Stroudsburg,L,DEC,2,3,,,https://www.flowrestling.org/events/16410552/results,0,0,0,1,0,0,1,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,3rd Place Match,1373,Anthony Clem,Andrew Poh,Nassau CC,L,FOR,,,,,https://www.flowrestling.org/events/16410552/results,,,,,,,,
-2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Champ. Round 2,1088,John Hildebrandt,Jacob Tan,Stoneybrook,W,FALL,,,1:43,,https://www.flowrestling.org/events/16410552/results,,,,,,,,
+2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Champ. Round 2,1088,John Hildebrandt,Jacob Tan,Stoneybrook,W,FALL,,,1:43,,https://www.flowrestling.org/events/16410552/results,2,0,,0,,0,,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Quarterfinal,1229,John Hildebrandt,Santiago Gonzales,Nassau CC,W,FALL,,,1:09,,https://www.flowrestling.org/events/16410552/results,1,0,0,0,0,0,1,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,Semifinal,1304,John Hildebrandt,Andrew Poh,Nassau CC,W,DEC,5,2,,,https://www.flowrestling.org/events/16410552/results,1,0,0,0,0,1,1,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,133,1st Place Match,1363,John Hildebrandt,Michael Holmes,East Stroudsburg,W,FALL,,,0:21,,https://www.flowrestling.org/events/16410552/results,1,0,0,0,0,0,0,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,165,Champ. Round 2,1121,Nick Franzen,Edward Terreri,Felician,L,FALL,,,5:59,,https://www.flowrestling.org/events/16410552/results,0,3,0,1,0,0,0,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,165,Cons. Round 2,1179,Nick Franzen,James Villafana,Union College (NJ),L,MD,4,12,,,https://www.flowrestling.org/events/16410552/results,0,4,2,0,1,0,0,0
-2026-12-12-nassau-open,2026-12-12,Nassau Open,open,157,Champ. Round 1,1054,Nolan Hook,Gavin Pych,Sussex County CC,W,FALL,,,4:12,,https://www.flowrestling.org/events/16410552/results,,,,,,,,
+2026-12-12-nassau-open,2026-12-12,Nassau Open,open,157,Champ. Round 1,1054,Nolan Hook,Gavin Pych,Sussex County CC,W,FALL,,,4:12,,https://www.flowrestling.org/events/16410552/results,1,,,,,,,
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,157,Champ. Round 2,1114,Nolan Hook,James Simms,Fairmont State,L,MD,2,16,,,https://www.flowrestling.org/events/16410552/results,0,3,0,1,1,0,0,2
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,157,Cons. Round 2,1172,Nolan Hook,Jomar Mena,Unattached,L,DEC,4,11,,,https://www.flowrestling.org/events/16410552/results,1,3,1,1,0,0,0,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,285,Quarterfinal,1261,Samuel Henry,Justin Bishop,Fairmont State,W,TF,21,5,3:28,,https://www.flowrestling.org/events/16410552/results,7,0,0,5,0,0,0,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,285,Semifinal,1320,Samuel Henry,Layton Schmick,East Stroudsburg,L,TF,0,15,3:28,,https://www.flowrestling.org/events/16410552/results,0,2,0,1,0,0,0,2
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,285,3rd Place Match,1381,Samuel Henry,Danny Church,Unattached,W,DEC,11,4,,,https://www.flowrestling.org/events/16410552/results,3,1,1,1,0,0,0,0
-2026-12-12-nassau-open,2026-12-12,Nassau Open,open,125,Champ. Round 1,1033,Tyler Hildebrandt,Caiden Harbert,Fairmont State,L,MD,0,10,,,https://www.flowrestling.org/events/16410552/results,,,,,,,,
+2026-12-12-nassau-open,2026-12-12,Nassau Open,open,125,Champ. Round 1,1033,Tyler Hildebrandt,Caiden Harbert,Fairmont State,L,MD,0,10,,,https://www.flowrestling.org/events/16410552/results,0,,0,,0,,0,
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,125,Cons. Round 3,1192,Tyler Hildebrandt,Josh Greene,Bergen CC,W,FALL,,,2:04,,https://www.flowrestling.org/events/16410552/results,3,0,0,2,0,0,0,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,125,Cons. Round 4,1266,Tyler Hildebrandt,Tommy Aiello,Unattached,W,TF,15,0,2:48,,https://www.flowrestling.org/events/16410552/results,0,0,0,0,0,0,4,0
 2026-12-12-nassau-open,2026-12-12,Nassau Open,open,125,Cons. Round 5,1323,Tyler Hildebrandt,Hunter Elliott,Fairmont State,W,MD,13,1,,,https://www.flowrestling.org/events/16410552/results,2,0,0,1,0,0,1,0
