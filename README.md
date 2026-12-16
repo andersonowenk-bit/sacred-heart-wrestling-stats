@@ -6,7 +6,7 @@ Season stats for every wrestler on the Sacred Heart men's wrestling roster: reco
 
 ## What's in it
 
-- Every wrestler on the 2026-27 roster, with their record (with and without forfeits), win %, wins by fall, tech fall, major and decision, bonus %, takedowns scored and given up, and net team points per match.
+- Every wrestler on the 2026-27 roster, with their record (with and without forfeits), win %, wins by fall, tech fall, major and decision, bonus %, takedowns, and net team points per match.
 - A page for each wrestler with how he won, how he lost, and every match he's wrestled this season.
 - The dual meet results, with links to the box scores.
 - Downloads of the full stats table and every bout as CSV files.

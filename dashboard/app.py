@@ -85,8 +85,7 @@ st.markdown('<div class="tiles">'
             + tile(f"{team['wins']}-{team['losses']}", f"Bouts vs. other teams, no forfeits ({team['win_pct']}%)", NAVY)
             + tile(team['falls'] + team['tech_falls'] + team['majors'],
                    f"Bonus wins: {team['falls']} falls, {team['tech_falls']} tech falls, {team['majors']} majors", GREEN)
-            + tile(f"{team['takedowns']}-{team['takedowns_allowed']}",
-                   f"Takedowns for and against in {team['td_bouts']} tournament bouts", "#3A5A8C")
+            + tile(team['takedowns'], f"Takedowns in {team['td_bouts']} tournament bouts", "#3A5A8C")
             + tile(team['wrestlers_used'], f"Wrestlers who have competed (of {len(stats)} on the roster)", GRAY)
             + "</div>", unsafe_allow_html=True)
 
@@ -128,7 +127,7 @@ def net(v):
 def td(r):
     if r.takedowns is None or pd.isna(r.takedowns):
         return ""
-    return f'{int(r.takedowns)}<span style="color:#C9D1DB">-</span>{int(r.takedowns_allowed)}'
+    return str(int(r.takedowns))
 
 
 rows = []
@@ -150,7 +149,7 @@ st.markdown(f"""<div class="scroll"><table class="rk wide"><thead><tr><th>Wrestl
 <p class="note">Record counts forfeits, like an official record. Win % comes from that record. No forfeits is the record from
 matches actually wrestled, and Bonus % and the other rates use only those. Bonus % is falls, tech falls and majors
 divided by matches. Net/match is dual team points scored minus team points given up, per match
-(fall 6, tech 5, major 4, decision 3). TDs are takedowns scored and given up, from FloWrestling's match scoring for tournament bouts.
+(fall 6, tech 5, major 4, decision 3). TDs are takedowns scored, from FloWrestling's match scoring for tournament bouts.
 Dual meets aren't scored there, so they aren't counted.</p>""",
             unsafe_allow_html=True)
 
@@ -185,8 +184,7 @@ L_PARTS = [("Pinned", s.pinned, RED), ("Teched", s.teched, "#E0596E"), ("Majored
 wins_bar = bar([(s.falls, NAVY), (s.tech_falls, "#3A5A8C"), (s.majors, GREEN), (s.decisions, "#7FBF9A"),
                 (s.other_wins, GRAY)])
 loss_bar = bar([(s.pinned, RED), (s.teched, "#E0596E"), (s.majored, "#F0A0AC"), (s.lost_by_dec, "#F6D3D9")])
-td_line = (f"{int(s.takedowns)} scored, {int(s.takedowns_allowed)} given up in {s.td_matches} tournament matches "
-           f"Flo scored. Escapes {int(s.escapes)}, reversals {int(s.reversals)}, near falls {int(s.near_falls)}"
+td_line = (f"{int(s.takedowns)} in {s.td_matches} tournament matches Flo scored. Escapes {int(s.escapes)}, reversals {int(s.reversals)}, near falls {int(s.near_falls)}"
            if pd.notna(s.takedowns) else "none of his matches were scored on FloWrestling")
 st.markdown(f"""<div class="card"><div>
 <div class="name">{escape(pick)}</div>
@@ -234,7 +232,7 @@ def detail(r):
 log_rows = "".join(
     f'<tr><td>{pd.Timestamp(r.date).strftime("%b %-d")}</td><td>{escape(r.event)}</td><td>{r.weight}</td>'
     f'<td>{result_cell(r)}</td><td>{HOW.get(r.how, r.how)}</td><td>{detail(r)}</td>'
-    f'<td>{"" if pd.isna(r.td_for) else f"{int(r.td_for)}-{int(r.td_against)}"}</td>'
+    f'<td>{"" if pd.isna(r.td_for) else int(r.td_for)}</td>'
     f'<td>{escape(r.opponent)} <span class="yr">{escape(r.opponent_team)}</span></td></tr>'
     for r in log.itertuples())
 st.markdown(f"""<div class="scroll"><table class="rk"><thead><tr><th>Date</th><th>Event</th><th>Wt</th><th></th>
@@ -259,8 +257,12 @@ st.markdown(f"""<div class="scroll"><table class="rk"><thead><tr><th>Date</th><t
 # ---------------------------------------------------------------- downloads and notes
 st.markdown('<h2 style="margin-top:2rem">Data</h2>', unsafe_allow_html=True)
 d1, d2 = st.columns(2)
-d1.download_button("Download wrestler stats (CSV)", stats.to_csv(index=False), "shu_wrestler_stats.csv", "text/csv")
-d2.download_button("Download every bout (CSV)", matches.to_csv(index=False), "shu_bouts.csv", "text/csv")
+# The downloads match the page: takedowns given up aren't shown, so they aren't in the files either.
+d1.download_button("Download wrestler stats (CSV)",
+                   stats.drop(columns=["takedowns_allowed", "td_allowed_per_match"]).to_csv(index=False),
+                   "shu_wrestler_stats.csv", "text/csv")
+d2.download_button("Download every bout (CSV)", matches.drop(columns=["td_against"]).to_csv(index=False),
+                   "shu_bouts.csv", "text/csv")
 src = "".join(f'<li>{escape(e.name)}: <a href="{e.source}" target="_blank">{escape(e.source.split("/")[2])}</a></li>'
               for e in events.sort_values("date").itertuples())
 st.markdown(f"""<p class="note">Results come from Sacred Heart's box scores for duals and FloWrestling's results
