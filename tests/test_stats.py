@@ -164,6 +164,7 @@ def test_team_leaders():
     from stats.compute import leaders
     lead = leaders(wrestler_stats(M))
     assert lead["total_wins"] == {"Brendan Gilchrist"}
+    assert lead["total_matches"] == {"Anthony Clem"}  # 13, forfeits included like the record
     assert lead["takedowns"] == {"Brendan Gilchrist"}
     # TD/match needs 5 logged matches.
     assert lead["td_per_match"] == {"AJ Falcone"} and S.loc["AJ Falcone"].td_matches >= 5

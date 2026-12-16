@@ -113,7 +113,7 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
 # so a guy who went 1-0 doesn't lead win % over a starter.
 MIN_MATCHES = 5
 LEADER_STATS = {
-    "total_wins": "count", "wins": "count", "falls": "count", "tech_falls": "count", "majors": "count",
+    "total_matches": "count", "total_wins": "count", "wins": "count", "falls": "count", "tech_falls": "count", "majors": "count",
     "decisions": "count", "takedowns": "count",
     "win_pct": "matches", "bonus_pct": "matches", "net_team_pts_per_match": "matches",
     "td_per_match": "td_matches",

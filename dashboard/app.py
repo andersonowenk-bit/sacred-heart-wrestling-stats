@@ -160,7 +160,7 @@ for r in view.itertuples():
         f'<tr class="{"none" if none else ""}"><td>{escape(r.wrestler)}<span class="yr">{escape(r.year)}</span></td>'
         f'<td>{escape(str(r.weights))}</td>'
         f'<td class="{cls("total_wins", r, "big")}">{rec}</td><td class="{cls("wins", r, "")}">{nf}</td>'
-        f'<td class="num">{"" if none else r.total_matches}</td>'
+        f'<td class="{cls("total_matches", r)}">{"" if none else r.total_matches}</td>'
         f'<td class="{cls("total_wins", r, "num big")}">{"" if none else r.total_wins}</td>'
         f'<td class="{cls("falls", r)}">{"" if none else r.falls}</td>'
         f'<td class="{cls("tech_falls", r)}">{"" if none else r.tech_falls}</td>'
