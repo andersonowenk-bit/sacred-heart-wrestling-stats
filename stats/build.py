@@ -65,10 +65,15 @@ def dual_rows() -> list[dict]:
 def tournament_rows(events: pd.DataFrame) -> list[dict]:
     rows = []
     known = set(events.event_id)
+    names, roster = aliases(), set(load_roster().name)
+
+    def on_roster(name: str) -> bool:
+        return names.get(name, name) in roster
+
     for path in sorted(FLO.glob("*.txt")):
         if path.stem not in known:
             raise ValueError(f"{path.name} has no matching event_id in data/events.csv")
-        for row in parse_file(path.read_text()):
+        for row in parse_file(path.read_text(), on_roster):
             rows.append({"event_id": path.stem, **row})
     return rows
 
@@ -86,8 +91,9 @@ def build() -> pd.DataFrame:
     for col in ("shu_pts", "opp_pts"):
         df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
     df = add_scoring(df, names)
-    # Match order inside an event: round number for pool and round-robin events, bout number for brackets.
-    rnd = df["round"].str.extract(r"(?:RR Rnd|Round) (\d+)")[0].astype(float).fillna(0)
+    # Match order inside an event: round number for pool and round-robin events ("Round 3", "RR Rnd 3"),
+    # bout number for brackets ("Champ. Round 1", "Quarterfinal" and so on, where bouts are numbered in order).
+    rnd = df["round"].str.extract(r"^(?:RR Rnd|Round) (\d+)$")[0].astype(float).fillna(0)
     bout = pd.to_numeric(df.bout.str.extract(r"(\d+)")[0], errors="coerce").fillna(0)
     df = df.assign(_r=rnd, _b=bout).sort_values(["date", "event_id", "wrestler", "_r", "_b"], kind="stable")
     return df[COLUMNS].reset_index(drop=True)

@@ -69,14 +69,20 @@ matches = load_matches()
 stats = wrestler_stats(matches)
 team = team_stats(matches)
 events = pd.read_csv(DATA / "events.csv", dtype={"end_date": str})
-last = events.sort_values("date").iloc[-1]
+events = events.sort_values(["date", "event_id"], kind="stable")
+last = events.iloc[-1]
+last_names = " and ".join(events[events.date == last.date].name)
 start, end = pd.Timestamp(last.date), pd.Timestamp(last.end_date) if isinstance(last.end_date, str) and last.end_date else None
 through = (f"{start:%B %-d}-{end:%-d}, {end:%Y}" if end is not None and end.month == start.month
            else f"{start:%B %-d} to {end:%B %-d, %Y}" if end is not None else f"{start:%B %-d, %Y}")
 
+counts = events.kind.value_counts()
+kinds = ", ".join(f"{counts[k]} {label if counts[k] == 1 else label + 's'}"
+                  for k, label in (("dual", "dual"), ("tournament", "tournament"), ("open", "open")) if k in counts)
+
 st.markdown(f"""<div class="masthead"><h1>Sacred Heart Wrestling</h1>
-<p>2026-27 season stats for every wrestler on the roster. {team['events']} events, through the
-{escape(last['name'])} ({through}).</p></div>""", unsafe_allow_html=True)
+<p>2026-27 season stats for every wrestler on the roster. {team['events']} events ({kinds}), through the
+{escape(last_names)} ({through}).</p></div>""", unsafe_allow_html=True)
 
 
 def tile(big, label, color):
@@ -166,7 +172,7 @@ per-match stats only count wrestlers with at least {MIN_MATCHES} matches. Record
 matches actually wrestled, and Bonus % and the other rates use only those. Bonus % is falls, tech falls and majors
 divided by matches. Net/match is dual team points scored minus team points given up, per match
 (fall 6, tech 5, major 4, decision 3). TDs are takedowns scored, from FloWrestling's match scoring for tournament bouts.
-Dual meets aren't scored there, so they aren't counted.</p>""",
+Duals and opens aren't counted there yet. Records include opens, even when a wrestler entered unattached.</p>""",
             unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- one wrestler
@@ -177,7 +183,7 @@ names = active.wrestler.tolist()
 pick = st.selectbox("Wrestler", names, index=names.index(leader),
                     format_func=lambda n: f"{n} ({int(active.set_index('wrestler').main_weight[n])})")
 s = stats.set_index("wrestler").loc[pick]
-log = matches[matches.wrestler == pick].sort_values(["date", "event_id"])
+log = matches[matches.wrestler == pick].sort_values(["date", "event_id"], kind="stable")
 
 
 def bar(parts):
@@ -207,7 +213,7 @@ st.markdown(f"""<div class="card"><div>
 <div class="meta">{escape(s.year)} &nbsp; Weight {escape(str(s.weights))}</div>
 <div class="rec"><span style="color:{GREEN}">{s.total_wins}</span><span style="color:#C9D1DB">-</span><span style="color:{RED}">{s.total_losses}</span></div>
 <div class="meta">{fmt(s.win_pct, "%") or "0%"} wins. Without forfeits {s.record_no_forfeits}<br>
-Duals {s.dual_record} &nbsp; Tournaments {s.tournament_record}<br>Forfeits {s.forfeit_wins}-{s.forfeit_losses}</div></div>
+Duals {s.dual_record} &nbsp; Tournaments {s.tournament_record} &nbsp; Opens {s.open_record}<br>Forfeits {s.forfeit_wins}-{s.forfeit_losses}</div></div>
 <div><div class="ratios">
 <div><div class="v">{s.falls}</div><div class="k">Falls</div></div>
 <div><div class="v">{s.tech_falls}</div><div class="k">Tech falls</div></div>
@@ -280,8 +286,8 @@ d1.download_button("Download wrestler stats (CSV)",
 d2.download_button("Download every bout (CSV)", matches.drop(columns=["td_against"]).to_csv(index=False),
                    "shu_bouts.csv", "text/csv")
 src = "".join(f'<li>{escape(e.name)}: <a href="{e.source}" target="_blank">{escape(e.source.split("/")[2])}</a></li>'
-              for e in events.sort_values("date").itertuples())
+              for e in events.itertuples())
 st.markdown(f"""<p class="note">Results come from Sacred Heart's box scores for duals and FloWrestling's results
-for tournaments. Open tournaments entered unattached aren't included. Bouts between two Sacred Heart wrestlers
+for tournaments and opens. Opens count even when a wrestler entered unattached. Bouts between two Sacred Heart wrestlers
 count for both wrestlers but not in the team's record against other teams.</p><ul class="note">{src}</ul>""",
             unsafe_allow_html=True)

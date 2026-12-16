@@ -20,9 +20,9 @@ event_id,weight,wrestler,opponent,opponent_team,result,how,score,time,note
 2026-11-07-bloomsburg,197,Henry Downing,Wyatt Bush,Bloomsburg,L,TF,15-0,,
 2026-11-07-bloomsburg,285,Brendan Gilchrist,Mason Rebuck,Bloomsburg,L,DEC,4-1,,
 2026-11-07-liu,125,Austin Zimmerman,Vincent Orandello,LIU,W,DEC,4-2,,
-2026-11-07-liu,133,Braxton Fries-Appello,Andrew Szamreta,LIU,L,TF,18-0,,
+2026-11-07-liu,133,Braxton Fries-Appello,Andrew Szamreta,LIU,W,TF,18-2,,"Sacred Heart's recap had this as a loss; FloWrestling has Braxton winning 18-2, which makes the bouts add up to the 20-17 final"
 2026-11-07-liu,141,John Hildebrandt,Brandon Rozanski,LIU,W,DEC,3-2,,
-2026-11-07-liu,149,Felix Lettini,Brayden Roberts,LIU,L,DEC,,,Recap gives no score
+2026-11-07-liu,149,Felix Lettini,Brayden Roberts,LIU,L,DEC,2-0,,Score from FloWrestling
 2026-11-07-liu,157,John Sheehy,Jordan Barry,LIU,L,DEC,5-1,,
 2026-11-07-liu,165,Ryan Hayes,Luke Nieto,LIU,L,TF,25-6,,
 2026-11-07-liu,174,Jayden D'Ambrosio,Jack Valentin,LIU,W,DEC,7-1,,
@@ -34,12 +34,12 @@ event_id,weight,wrestler,opponent,opponent_team,result,how,score,time,note
 2026-11-14-davidson,125,Austin Zimmerman,Koa DeLoach,Davidson,L,DEC,5-1,,
 2026-11-14-davidson,133,Braxton Fries-Appello,Marco Loss,Davidson,L,DQ,,,
 2026-11-14-davidson,141,John Hildebrandt,Cody Trevino,Davidson,L,DEC,7-3,,
-2026-11-14-davidson,149,Joe Tornambe,Anderson Heap,Davidson,L,TF,,6:55,
+2026-11-14-davidson,149,Joe Tornambe,Anderson Heap,Davidson,L,TF,19-3,6:55,Score from FloWrestling
 2026-11-14-davidson,157,Felix Lettini,Tyler-Xavier McKnight,Davidson,L,DEC,9-5,,
 2026-11-14-davidson,165,AJ Falcone,Bryce Griffin,Davidson,L,MD,8-0,,
 2026-11-14-davidson,174,Jayden D'Ambrosio,Tyson Sherlock,Davidson,L,DEC,6-3,,
 2026-11-14-davidson,184,Eric Wolf,Cody Kirk,Davidson,L,TF,,5:49,
-2026-11-22-mercyhurst,285,Brendan Gilchrist,Zachary Caldwell,Mercyhurst,W,FALL,,,Recap gives no time
+2026-11-22-mercyhurst,285,Brendan Gilchrist,Zachary Caldwell,Mercyhurst,W,FALL,,5:00,Time from FloWrestling
 2026-11-22-mercyhurst,125,Austin Zimmerman,Brett Crawford,Mercyhurst,W,DEC,7-3,,SV-1
 2026-11-22-mercyhurst,133,Anthony Clem,Cael Yanek,Mercyhurst,L,DEC,6-3,,
 2026-11-22-mercyhurst,141,Joe Clem,Brian Melamud,Mercyhurst,L,TF,19-4,,

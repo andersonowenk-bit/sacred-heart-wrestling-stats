@@ -49,3 +49,20 @@ def test_comments_and_blank_lines_are_skipped():
 def test_bad_lines_are_rejected(line):
     with pytest.raises(ValueError):
         parse_line(line)
+
+
+def test_unattached_code_only_counts_roster_names():
+    text = ("# sacred heart code: UNAT, roster names only\n"
+            "157 | #1172 | Cons. Round 2 | Jomar Mena (UNAT) dec. Nolan Hook (UNAT), 11-4\n")
+    rows = parse_file(text, on_roster=lambda n: n == "Nolan Hook")
+    assert [(r["wrestler"], r["result"], r["opponent_team"]) for r in rows] == [("Nolan Hook", "L", "Unattached")]
+    with pytest.raises(ValueError):
+        parse_file(text)  # roster names only needs the roster
+
+
+def test_extra_code_for_one_file():
+    rows = parse_file("# sacred heart code: U-SHU\n"
+                      "165 | #250 | Finals | AJ falcone (U-SHU) major dec. Mark Lattimore (JWU), 11-3\n")
+    assert rows[0]["wrestler"] == "AJ falcone" and rows[0]["how"] == "MD" and rows[0]["opponent_team"] == "Johnson & Wales"
+    with pytest.raises(ValueError):
+        parse_file("165 | #250 | Finals | AJ falcone (U-SHU) major dec. Mark Lattimore (JWU), 11-3\n")

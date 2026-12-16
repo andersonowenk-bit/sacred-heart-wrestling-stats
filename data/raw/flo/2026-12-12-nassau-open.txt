@@ -1,0 +1,26 @@
+# Nassau Open, 2026-12-12. Source: https://www.flowrestling.org/events/16410552/results (Mens, Team > Unattached, Text layout)
+# The Sacred Heart guys entered as plain Unattached, so only names on the roster count.
+# sacred heart code: UNAT, roster names only
+157 | #1054 | Champ. Round 1 | Nolan Hook (UNAT) pinned Gavin Pych (SCCC), 4:12
+125 | #1323 | Cons. Round 5 | Tyler Hildebrandt (UNAT) major dec. Hunter Elliott (FAST), 13-1
+125 | #1266 | Cons. Round 4 | Tyler Hildebrandt (UNAT) tech. fall Tommy Aiello (UNAT), 15-0 (2:48)
+125 | #1192 | Cons. Round 3 | Tyler Hildebrandt (UNAT) pinned Josh Greene (BCC), 2:04
+125 | #1033 | Champ. Round 1 | Caiden Harbert (FAST) major dec. Tyler Hildebrandt (UNAT), 10-0
+133 | #1373 | 3rd Place Match | Andrew Poh (NCC) won by forfeit over Anthony Clem (UNAT)
+133 | #1305 | Semifinal | Michael Holmes (ESU) dec. Anthony Clem (UNAT), 3-2
+133 | #1232 | Quarterfinal | Anthony Clem (UNAT) tech. fall Jeremy Villator (NCC), 21-5 (2:43)
+133 | #1094 | Champ. Round 2 | Anthony Clem (UNAT) tech. fall Aiden Meeks (FAST), 15-0 (5:24)
+133 | #1040 | Champ. Round 1 | Anthony Clem (UNAT) tech. fall Phillip Divino (HUNT), 17-1 (6:16)
+133 | #1363 | 1st Place Match | John Hildebrandt (UNAT) pinned Michael Holmes (ESU), 0:21
+133 | #1304 | Semifinal | John Hildebrandt (UNAT) dec. Andrew Poh (NCC), 5-2
+133 | #1229 | Quarterfinal | John Hildebrandt (UNAT) pinned Santiago Gonzales (NCC), 1:09
+133 | #1088 | Champ. Round 2 | John Hildebrandt (UNAT) pinned Jacob Tan (STO), 1:43
+141 | #1161 | Cons. Round 2 | Zachary Tinyes (NCC) tech. fall Will Schmitt (UNAT), 16-0 (2:32)
+141 | #1102 | Champ. Round 2 | Shane Hatfield (FAST) major dec. Will Schmitt (UNAT), 10-2
+157 | #1114 | Champ. Round 2 | James Simms (FAST) major dec. Nolan Hook (UNAT), 16-2
+157 | #1172 | Cons. Round 2 | Jomar Mena (UNAT) dec. Nolan Hook (UNAT), 11-4
+165 | #1179 | Cons. Round 2 | James Villafana (UNCO) major dec. Nick Franzen (UNAT), 12-4
+165 | #1121 | Champ. Round 2 | Edward Terreri (FU) pinned Nick Franzen (UNAT), 5:59
+285 | #1381 | 3rd Place Match | Samuel Henry (UNAT) dec. Danny Church (UNAT), 11-4
+285 | #1320 | Semifinal | Layton Schmick (ESU) tech. fall Samuel Henry (UNAT), 15-0 (3:28)
+285 | #1261 | Quarterfinal | Samuel Henry (UNAT) tech. fall Justin Bishop (FAST), 21-5 (3:28)

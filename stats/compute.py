@@ -89,6 +89,8 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
                            f"{(real.kind.eq('dual') & real.result.eq('L')).sum()}",
             "tournament_record": f"{(real.kind.eq('tournament') & real.result.eq('W')).sum()}-"
                                  f"{(real.kind.eq('tournament') & real.result.eq('L')).sum()}",
+            "open_record": f"{(real.kind.eq('open') & real.result.eq('W')).sum()}-"
+                           f"{(real.kind.eq('open') & real.result.eq('L')).sum()}",
             "forfeit_wins": len(fw),
             "forfeit_losses": len(fl),
             "td_matches": td_n,
