@@ -1,0 +1,15 @@
+# FloWrestling bout panels, 2026 Scott Viera Open (Dec 12, 2026). Source: https://www.flowrestling.org/events/16134055/brackets (click each Sacred Heart bout)
+# bout|top wrestler|top team|W if top won|bottom wrestler|bottom team|W if bottom won|result|top score|bottom score|scoring moves
+# Moves: t./b. = top/bottom wrestler. TD takedown, E escape, R reversal, N near fall, RT riding time (with points),
+# S stalling, P penalty, C caution (no points). [..] = entered without a move name, as Flo shows it (+1, +3, -4, Injury).
+# Choices (top/bottom/neutral/defer) are left out.
+250|AJ falcone|Unattached Sacred Heart||Mark Lattimore|Johnson & Wales||MD|11|3|t.TD3 b.E1 t.TD3 b.E1 b.E1 t.TD3 t.E1 t.S t.RT1
+197|AJ falcone|Unattached Sacred Heart|W|Jason Nichols|Roger Williams||MD|14|3|t.TD3 b.E1 t.TD3 b.E1 t.C t.E1 t.TD3 t.E1 t.TD3 b.E1
+114|AJ falcone|Unattached Sacred Heart|W|Justin Bremberg|Springfield College||MD|10|1|t.TD3 b.E1 t.TD3 t.TD3 t.C t.S t.C t.E1
+45|Jeremiah Cruz|Springfield College|W|Ryan Hayes|Unattached Sacred Heart||M FOR|10|9|b.TD3 b.N3 t.E1 b.E1 t.TD3 b.E1 t.TD3 b.E1 t.TD3 b.[Injury]
+204|Ryan Hayes|Unattached Sacred Heart||Brandon Beres|Estebuilt WC|W|DEC|0|4|b.TD3 b.E1 b.S
+167|Ryan Hayes|Unattached Sacred Heart|W|Colin Diffee|Castleton||MD|13|3|t.TD3 b.E1 t.TD3 b.E1 t.TD3 t.TD3 b.E1 t.RT1
+124|Ryan Hayes|Unattached Sacred Heart|W|Danek DeMorat|NAPS||F 2:21|3|0|t.TD3
+260|Josiah Martins Semedo|Bridgewater State University||Corey Iannucci|Unattached Sacred Heart||DEC|9|2|t.TD3 b.E1 b.S t.[+1]1 b.S t.E1 t.C t.S t.TD3 t.RT1 b.E1
+218|Corey Iannucci|Unattached Sacred Heart|W|Delmazio Despard|Castleton||MD|16|4|t.TD3 b.E1 t.TD3 b.E1 b.S t.TD3 t.E1 t.TD3 b.E1 t.TD3 b.E1
+148|Alec Murado|Springfield College||Corey Iannucci|Unattached Sacred Heart|W|DEC|4|5|t.S t.S b.[+1]1 b.E1 b.S t.[+1]1 b.S t.E1 b.TD3 t.E1 t.[+1]1 b.S t.C

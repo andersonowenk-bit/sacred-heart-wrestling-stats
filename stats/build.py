@@ -62,14 +62,16 @@ def dual_rows() -> list[dict]:
     return rows
 
 
+def on_roster_check():
+    """A function that says whether a name (as a source spells it) is on the Sacred Heart roster."""
+    names, roster = aliases(), set(load_roster().name)
+    return lambda name: names.get(name, name) in roster
+
+
 def tournament_rows(events: pd.DataFrame) -> list[dict]:
     rows = []
     known = set(events.event_id)
-    names, roster = aliases(), set(load_roster().name)
-
-    def on_roster(name: str) -> bool:
-        return names.get(name, name) in roster
-
+    on_roster = on_roster_check()
     for path in sorted(FLO.glob("*.txt")):
         if path.stem not in known:
             raise ValueError(f"{path.name} has no matching event_id in data/events.csv")
@@ -101,7 +103,7 @@ def build() -> pd.DataFrame:
 
 def add_scoring(df: pd.DataFrame, names: dict) -> pd.DataFrame:
     """Attach takedowns and other scoring moves to each bout that has them."""
-    sc = scoring.per_wrestler(names)
+    sc = scoring.per_wrestler(names, on_roster_check())
     df = df.merge(sc.drop(columns="scored_win"), on=["event_id", "bout", "wrestler"], how="left")
     man = scoring.manual()
     if len(man):
@@ -117,7 +119,7 @@ def add_scoring(df: pd.DataFrame, names: dict) -> pd.DataFrame:
 def scoring_problems(df: pd.DataFrame) -> list[str]:
     """Every Flo scoring line must match a bout, and the winner must agree with the result."""
     problems = []
-    sc = scoring.per_wrestler(aliases())
+    sc = scoring.per_wrestler(aliases(), on_roster_check())
     keyed = df.set_index(["event_id", "bout", "wrestler"])
     for r in sc.itertuples():
         key = (r.event_id, r.bout, r.wrestler)

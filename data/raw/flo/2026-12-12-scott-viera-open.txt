@@ -3,7 +3,9 @@
 165 | #250 | Finals | AJ falcone (U-SHU) major dec. Mark Lattimore (JWU), 11-3
 165 | #197 | Semi-Finals | AJ falcone (U-SHU) major dec. Jason Nichols (RWU), 14-3
 165 | #114 | Quarter-Finals | AJ falcone (U-SHU) major dec. Justin Bremberg (SC), 10-1
-157 | #45 | Round of 16 | Jeremiah Cruz (SC) won by forfeit over Ryan Hayes (U-SHU)
+# Bout 45: the results list says "won by forfeit over", but Flo's bout panel shows a wrestled match (Cruz led 10-9)
+# that ended with an injury, so it's counted as an injury default, a real result, not a forfeit.
+157 | #45 | Round of 16 | Jeremiah Cruz (SC) won by default over Ryan Hayes (U-SHU)
 157 | #204 | Consi of 4 | Brandon Beres (UN Estebuilt WC) dec. Ryan Hayes (U-SHU), 4-0
 157 | #167 | Consi of 8 #2 | Ryan Hayes (U-SHU) major dec. Colin Diffee (Cast), 13-3
 157 | #124 | Consi of 8 #1 | Ryan Hayes (U-SHU) pinned Danek DeMorat (NAPS), 2:21

@@ -1,0 +1,15 @@
+# FloWrestling bout panels, Mercyhurst @ Sacred Heart (Nov 22, 2026). Source: https://www.flowrestling.org/events/16146797/results (click each bout)
+# bout|top wrestler|top team|W if top won|bottom wrestler|bottom team|W if bottom won|result|top score|bottom score|scoring moves
+# Moves: t./b. = top/bottom wrestler. TD takedown, E escape, R reversal, N near fall, RT riding time (with points),
+# S stalling, P penalty, C caution (no points). [..] = entered without a move name, as Flo shows it (+1, +3, -4, Injury).
+# Choices (top/bottom/neutral/defer) are left out.
+|Austin Zimmerman|Sacred Heart|W|Brett Crawford|Mercyhurst||DEC|7|3|t.TD3 b.E1 b.E1 t.TD3 b.E1 t.E1
+|Anthony Clem|Sacred Heart||Cael Yanek|Mercyhurst|W|DEC|3|6|t.TD3 b.E1 b.E1 b.TD3 t.S t.S t.P b.[+1]1
+|Joe Clem|Sacred Heart||Brian Melamud|Mercyhurst|W|TF 6:39|4|19|b.TD3 b.TD3 b.E1 t.E1 b.TD3 t.E1 b.TD3 t.E1 b.TD3 b.TD3 t.E1
+|Joe Tornambe|Sacred Heart|W|Lane Snyder|Mercyhurst||DEC|11|4|t.TD3 t.E1 t.TD3 t.E1 t.TD3 b.E1 b.E1 b.E1 b.E1
+|Felix Lettini|Sacred Heart||Alias Raby|Mercyhurst|W|DEC|3|6|b.S t.S t.S t.P b.[+1]1 b.E1 b.TD3 t.R2 b.E1 t.E1
+|AJ Falcone|Sacred Heart|W|Keith Mincin|Mercyhurst||MD|11|2|t.E1 t.E1 t.TD3 b.E1 t.TD3 b.E1 t.TD3
+|Jayden D`Ambrosio|Sacred Heart||Justin Bartee|Mercyhurst|W|DEC|5|8|t.TD3 b.E1 b.E1 t.E1 b.TD3 t.RT1 b.TD3
+|Eric Wolf|Sacred Heart|W|Tre Driggett|Mercyhurst||DEC|6|3|t.TD3 b.E1 b.E1 b.S b.S t.[+1]1 b.P b.S t.[+1]1 b.P b.S t.[+2]2 b.P b.[-1] b.TD3 t.[-4] b.[-1] t.TD3
+|Kevin Taylor|Sacred Heart|W|Julian Burgett|Mercyhurst||DEC|3|2|t.TD3 b.E1 b.E1
+|Brendan Gilchrist|Sacred Heart|W|Zachary Caldwell|Mercyhurst||F 5:00|23|5|t.TD3 t.TD3 t.TD3 t.E1 t.TD3 t.TD3 b.E1 b.E1 b.E1 b.E1 t.TD3 t.N4 b.E1

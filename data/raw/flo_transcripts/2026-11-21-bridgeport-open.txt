@@ -1,0 +1,7 @@
+# FloWrestling bout panels, Bridgeport Open (Nov 21, 2026). Source: https://www.flowrestling.org/events/16417161/brackets (College Mens, click each Sacred Heart bout)
+# bout|top wrestler|top team|W if top won|bottom wrestler|bottom team|W if bottom won|result|top score|bottom score|scoring moves
+# Moves: t./b. = top/bottom wrestler. TD takedown, E escape, R reversal, N near fall, RT riding time (with points),
+# S stalling, P penalty, C caution (no points). [..] = entered without a move name, as Flo shows it (+1, +3, -4, Injury).
+# Choices (top/bottom/neutral/defer) are left out.
+137|Landan Gray|JWU (Providence)|W|Josias Daniels|Sacred Heart - UNAT||F 3:40|6|1|t.[+3]3 b.[+1]1 t.[+3]3 b.S
+52|Josias Daniels|Sacred Heart - UNAT||Jaxsen Bailey|Unattached|W|F 3:13|2|15|

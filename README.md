@@ -1,12 +1,12 @@
 # Sacred Heart Wrestling Stats
 
-Season stats for every wrestler on the Sacred Heart men's wrestling roster: record with and without forfeits, falls, tech falls, majors, decisions, bonus rate, and team points per match. Built for our coaching staff by a wrestler on the team.
+Season stats for every wrestler on the Sacred Heart men's wrestling roster: matches, wins, pins, tech falls, takedowns, record with and without forfeits, majors, decisions, bonus rate, and team points per match. Built for our coaching staff by a wrestler on the team.
 
 **Live dashboard:** [shu-wrestling-stats.streamlit.app](https://shu-wrestling-stats.streamlit.app)
 
 ## What's in it
 
-- Every wrestler on the 2026-27 roster, with their record (with and without forfeits), win %, wins by fall, tech fall, major and decision, bonus %, and net team points per match.
+- Every wrestler on the 2026-27 roster, with matches, wins, pins, tech falls and takedowns up front, then record (with and without forfeits), win %, majors, decisions, bonus %, takedowns per match and net team points per match.
 - A page for each wrestler with how he won, how he lost, and every match he's wrestled this season.
 - The dual meet results, with links to the box scores.
 - Downloads of the full stats table and every bout as CSV files.
@@ -27,11 +27,21 @@ Season stats for every wrestler on the Sacred Heart men's wrestling roster: reco
 - **Tournaments and opens:** FloWrestling results (Results, Team tab, Sacred Heart, Text layout), pasted into `data/raw/flo/<event_id>.txt`.
 - **Roster:** sacredheartpioneers.com, in `data/roster.csv`.
 
-## Why there are no takedowns
+## Takedowns
 
-The site doesn't show takedowns. FloWrestling only logs them move by move at some events (so far the Journeymen, Big Red and Cliff Keen tournaments), not at duals or opens, so any takedown number would cover only part of each wrestler's season. That log is also only as good as whoever ran the scoring table.
+Takedowns come from FloWrestling's move-by-move log of each match (click a bout on an event's results or bracket page and it lists every takedown, escape, reversal and near fall in order). The logs are saved as they appear:
 
-The move-by-move counts that do exist are kept in `data/raw/flo_scoring/<event_id>.txt` and in `data/matches.csv`, in case every event gets covered later (for example by logging duals from film in `data/takedowns.csv`).
+- `data/raw/flo_scoring/<event_id>.txt`: counts per bout for the Journeymen, Big Red and Cliff Keen tournaments.
+- `data/raw/flo_transcripts/<event_id>.txt`: every scoring move, in order, for the duals and opens. `stats/scoring.py` counts them.
+
+A bout's takedowns are only used when they can be trusted. Points entered without a move name that could be a takedown or a near fall (+3, +4), or a correction big enough to take back a takedown, leave the bout out. Every log that's used adds up to the final score Flo shows.
+
+Right now 251 of the 269 bouts against other teams have takedowns. Not covered:
+
+- The Hofstra dual. Flo has its results but no move-by-move log, and neither school's box score lists takedowns.
+- Two Big Red bouts, four Nassau Open bouts and one Bridgeport Open bout, where the scorer entered points without naming the move. The other Bridgeport bout has no log.
+
+On the site, a `*` next to a wrestler's takedowns means some of his matches aren't covered, and takedowns per match only divides by the matches that are. Takedowns for a missing match can be added by hand in `data/takedowns.csv` (`event_id,wrestler,opponent,td_for,td_against`) if someone logs them from film.
 
 ## Add new results
 
@@ -67,6 +77,7 @@ pytest -q
 - Bloomsburg dual, 174: the recap calls D'Ambrosio's 19-5 loss a tech fall. A 14-point margin is a major, and the 45-0 team score only adds up with a major, so it's counted as a major.
 - LIU dual, 133: Sacred Heart's recap lists Braxton Fries-Appello losing 18-0 to Andrew Szamreta. FloWrestling has Braxton winning by tech fall, 18-2, and with that win the bouts add up to the 20-17 final, so it's counted as a win.
 - Davidson dual: the bouts add up to 35 for Davidson, one more than the 34 final. The recap doesn't say why. The individual results are used as listed.
+- Scott Viera Open, bout 45: Flo's results list says Jeremiah Cruz won by forfeit over Ryan Hayes, but the bout's log shows a wrestled match (Cruz led 10-9) that ended with an injury. It's counted as an injury default, a real result.
 - A few dual scores and times the recaps left out come from FloWrestling: Lettini vs Roberts (LIU, 2-0), Tornambe vs Heap (Davidson, 19-3) and Gilchrist's fall at Mercyhurst (5:00).
 - Journeymen Classic, 125: FloWrestling lists Barrett over Loffredo as a tech fall, 20-9. Kept as Flo lists it.
 - FloWrestling lists a "Jack Rowland" at 165. The roster's only Rowland is John Rowland at 165, so those matches are his.

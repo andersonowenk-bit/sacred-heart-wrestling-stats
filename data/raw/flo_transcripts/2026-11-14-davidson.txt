@@ -1,0 +1,15 @@
+# FloWrestling bout panels, 2026 Sacred Heart vs Davidson (Nov 14, 2026). Source: https://www.flowrestling.org/events/16323321/results (click each bout)
+# bout|top wrestler|top team|W if top won|bottom wrestler|bottom team|W if bottom won|result|top score|bottom score|scoring moves
+# Moves: t./b. = top/bottom wrestler. TD takedown, E escape, R reversal, N near fall, RT riding time (with points),
+# S stalling, P penalty, C caution (no points). [..] = entered without a move name, as Flo shows it (+1, +3, -4, Injury).
+# Choices (top/bottom/neutral/defer) are left out.
+|Koa DeLoach|Davidson|W|Austin Zimmerman|Sacred Heart||DEC|5|1|t.TD3 b.C t.E1 b.E1 t.S t.RT1
+|marco loss|Davidson|W|Braxton Fries-Appello|Sacred Heart||DQ|13|3|b.TD3 t.E1 t.TD3 b.S b.S t.[+1]1 b.P b.S t.[+1]1 b.P t.R2 b.S t.[+2]2 b.P b.S t.[+2]2 b.P t.RT1
+|cody trevino|Davidson|W|John Hildebrandt|Sacred Heart||DEC|7|3|b.TD3 b.S t.E1 t.E1 t.TD3 b.S t.[+1]1 b.P t.RT1
+|Anderson Heap|Davidson|W|Joe Tornambe|Sacred Heart||TF 6:56|19|3|b.S t.TD3 b.S t.[+1]1 b.P b.S t.[+1]1 b.P t.E1 t.TD3 b.E1 t.TD3 b.E1 t.TD3 b.E1 t.TD3 t.RT1
+|Tyler-Xavier McKnight|Davidson|W|Felix Lettini|Sacred Heart||DEC|9|5|t.TD3 b.E1 t.TD3 t.S b.E1 b.C b.C t.E1 b.TD3 t.E1 t.RT1
+|Bryce Griffin|Davidson|W|AJ Falcone|Sacred Heart||MD|8|0|b.S b.S t.[+1]1 b.P b.S t.[+1]1 b.P t.N2 t.E1 b.S t.[+2]2 b.P t.RT1
+|Tyson Sherlock|Davidson|W|Jayden D`Ambrosio|Sacred Heart||DEC|6|3|t.E1 t.TD3 b.E1 b.R2 t.E1 t.RT1
+|cody kirk|Davidson|W|Eric Wolf|Sacred Heart||TF 5:49|19|2|t.TD3 b.E1 t.TD3 b.S b.E1 b.S t.[+1]1 b.P t.TD3 b.S t.[+1]1 b.P t.TD3 t.E1 t.TD3 t.RT1
+|Dylan Smith|Davidson|W|Kevin Taylor|Sacred Heart||DEC|4|1|t.TD3 b.E1 t.E1 t.S
+|DJ Spring II|Davidson||Brendan Gilchrist|Sacred Heart|W|DEC|3|10|b.E1 b.TD3 t.E1 t.E1 b.TD3 t.E1 b.TD3

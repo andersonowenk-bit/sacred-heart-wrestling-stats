@@ -1,0 +1,30 @@
+# FloWrestling bout panels, Nassau Open (Dec 12, 2026). Source: https://www.flowrestling.org/events/16410552/brackets (Mens, click each Sacred Heart bout)
+# The Sacred Heart guys entered as plain Unattached, so only names on the roster count.
+# sacred heart team: Unattached, roster names only
+# bout|top wrestler|top team|W if top won|bottom wrestler|bottom team|W if bottom won|result|top score|bottom score|scoring moves
+# Moves: t./b. = top/bottom wrestler. TD takedown, E escape, R reversal, N near fall, RT riding time (with points),
+# S stalling, P penalty, C caution (no points). [..] = entered without a move name, as Flo shows it (+1, +3, -4, Injury).
+# Choices (top/bottom/neutral/defer) are left out.
+1054|Gavin Pych|Sussex County Community College||Nolan Hook|Unattached|W|F 4:12|10|6|t.TD3 b.[+1]1 t.TD3 b.[+3]3 t.[+1]1 b.[+1]1 t.[-3] b.[-1] t.[+1]1 t.[-1] b.[+1]1 t.[+3]3 b.[+1]1 t.[+3]3
+1323|Tyler Hildebrandt|Unattached|W|Hunter Elliott|Fairmont State||MD|13|1|t.TD3 t.N4 b.S t.S t.TD3 b.S t.[+1]1 b.P t.[+1]1 b.E1 t.[+1]1
+1266|Tyler Hildebrandt|Unattached|W|Tommy Aiello|Unattached||TF 2:48|15|0|t.N3 t.N4 t.N4 b.S t.N4
+1192|Josh Greene|Bergen Community College||Tyler Hildebrandt|Unattached|W|F 2:04|2|9|b.TD3 t.E1 b.TD3 t.E1 b.TD3
+1033|Caiden Harbert|Fairmont State|W|Tyler Hildebrandt|Unattached||MD|10|0|t.TD3 t.TD3 b.S t.[+1]1 t.[+1]1 t.RT1 t.N3 t.N2 t.[-4]
+1373|Andrew Poh|Nassau Community College||Anthony Clem|Unattached||M FOR|0|0|
+1305|Michael Holmes|East Stroudsburg|W|Anthony Clem|Unattached||DEC|3|2|b.C b.N2 t.E1 b.S b.S t.[+1]1 b.P t.[+1]1 b.P t.[-1] t.[+1]1
+1232|Jeremy Villator|Nassau Community College||Anthony Clem|Unattached|W|TF 2:43|5|21|t.TD3 b.[+3]3 t.[-3] t.E1 b.TD3 t.E1 b.TD3 b.N2 t.E1 b.TD3 t.E1 t.S b.[+1]1 b.TD3 t.E1 b.TD3
+1094|Aiden Meeks|Fairmont State||Anthony Clem|Unattached|W|TF 5:24|0|15|t.S b.TD3 b.N4 t.S t.P b.[+1]1 b.[+1]1 b.[-1] b.TD3 b.N4
+1040|Phillip Divino|Hunter||Anthony Clem|Unattached|W|TF 6:16|1|17|b.TD3 b.N3 b.N4 t.S t.E1 b.TD3 b.E1 b.TD3
+1363|John Hildebrandt|Unattached||Michael Holmes|East Stroudsburg||F 0:21|3|0|t.TD3
+1304|John Hildebrandt|Unattached|W|Andrew Poh|Nassau Community College||DEC|5|2|t.TD3 t.N2 b.R2 t.S
+1229|Santiago Gonzales|Nassau Community College||John Hildebrandt|Unattached|W|F 1:09|0|7|b.TD3 b.N4
+1088|Jacob Tan|Stoneybrook||John Hildebrandt|Unattached|W|F 1:43|2|6|b.[+3]3 t.[+1]1 b.[+3]3 t.[+1]1
+1161|Will Schmitt|Unattached||Zachary Tinyes|Nassau Community College|W|TF 2:32|0|16|b.TD3 b.N4 b.N4 b.N4 b.[+1]1
+1102|Shane Hatfield|Fairmont State|W|Will Schmitt|Unattached||MD|10|2|t.TD3 b.E1 t.TD3 b.S b.E1 t.TD3 t.RT1
+1114|James Simms|Fairmont State|W|Nolan Hook|Unattached||MD|16|2|t.TD3 t.N3 t.N2 t.TD3 b.R2 t.E1 t.TD3 t.[+1]1
+1172|Jomar Mena|Unattached|W|Nolan Hook|Unattached||DEC|11|4|t.TD3 b.E1 t.TD3 b.TD3 t.E1 t.TD3 t.[+1]1
+1179|James Villafana|Union County College|W|Nick Franzen|Unattached||MD|12|4|t.TD3 b.E1 t.TD3 b.R2 t.TD3 b.E1 t.TD3
+1121|Edward Terreri|Felician|W|Nick Franzen|Unattached||F 5:59|10|0|t.TD3 t.E1 t.TD3 b.S t.TD3
+1381|Samuel Henry|Unattached||Danny Church|Unattached||DEC|11|4|b.TD3 t.E1 t.TD3 b.S b.S t.[+1]1 b.P t.TD3 b.E1 t.TD3
+1320|Layton Schmick|East Stroudsburg|W|Samuel Henry|Unattached||TF 3:28|15|0|t.TD3 t.N4 t.N4 t.E1 t.TD3
+1261|Justin Bishop|Fairmont State||Samuel Henry|Unattached|W|TF 3:28|5|21|b.TD3 t.E1 b.TD3 t.E1 b.TD3 t.E1 b.TD3 t.E1 b.TD3 b.TD3 t.E1 b.TD3

@@ -39,8 +39,8 @@ TEAM_NAMES = {
     "FAST": "Fairmont State", "FU": "Felician", "HOF": "Hofstra", "HUNT": "Hunter", "J&W": "Johnson & Wales",
     "JWU": "Johnson & Wales", "LEH": "Lehigh", "NAPS": "NAPS", "NCC": "Nassau CC", "PENN": "Penn",
     "PITJ": "Pitt-Johnstown", "PRTC": "Pennsylvania RTC", "PU": "Princeton", "Rider": "Rider",
-    "RU": "Rutgers", "RWU": "Roger Williams", "SC": "Springfield College", "SCCC": "Sussex County CC",
-    "STAN": "Stanford", "STO": "Stony Brook", "TCNJ": "TCNJ", "UCNJ": "Union College (NJ)",
+    "RU": "Rider", "RWU": "Roger Williams", "SC": "Springfield College", "SCCC": "Sussex County CC",
+    "STAN": "Stanford", "STO": "Stoneybrook", "TCNJ": "TCNJ", "UCNJ": "Union College (NJ)",
     "UN Estebuilt WC": "Estebuilt WC", "UNAT": "Unattached", "UNCO": "Union College (NJ)", "VMI": "VMI",
 }
 

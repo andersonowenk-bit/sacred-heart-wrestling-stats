@@ -61,6 +61,7 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
             "record": f"{len(wins) + len(fw)}-{len(losses) + len(fl)}",
             "total_wins": len(wins) + len(fw),
             "total_losses": len(losses) + len(fl),
+            "total_matches": n + len(fw) + len(fl),
             "record_no_forfeits": f"{len(wins)}-{len(losses)}",
             "wins": len(wins),
             "losses": len(losses),
@@ -94,6 +95,7 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
             "forfeit_wins": len(fw),
             "forfeit_losses": len(fl),
             "td_matches": td_n,
+            "td_missing": n - td_n,
             "takedowns": int(scored_moves.td_for.sum()) if td_n else None,
             "takedowns_allowed": int(scored_moves.td_against.sum()) if td_n else None,
             "td_per_match": round(scored_moves.td_for.sum() / td_n, 2) if td_n else None,
@@ -112,8 +114,9 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
 MIN_MATCHES = 5
 LEADER_STATS = {
     "total_wins": "count", "wins": "count", "falls": "count", "tech_falls": "count", "majors": "count",
-    "decisions": "count",
+    "decisions": "count", "takedowns": "count",
     "win_pct": "matches", "bonus_pct": "matches", "net_team_pts_per_match": "matches",
+    "td_per_match": "td_matches",
 }
 
 

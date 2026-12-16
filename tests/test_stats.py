@@ -102,34 +102,74 @@ def test_team_numbers():
     assert t["wins"] + t["losses"] + 2 * t["teammate_bouts"] == int(S.matches.sum())
 
 
-def test_takedowns_come_from_flo_scoring_for_tournament_bouts():
+def test_takedowns_cover_every_logged_bout():
     real = M[~M.how.isin(["FOR", "DFF"])]
-    tourn = real[real.kind == "tournament"]
-    unscored = tourn[tourn.td_for.isna()]
-    # Only the two Big Red bouts where the scorer entered points without naming the move.
-    assert sorted(unscored.bout) == ["159", "63"]
-    assert real[real.kind.isin(["dual", "open"])].td_for.isna().all()
+    unlogged = real[real.td_for.isna()]
+    # The Hofstra dual was never logged move by move. The rest have points entered without a move name
+    # (+3, +4) or a correction that could undo a takedown, so they can't be counted.
+    assert set(unlogged[unlogged.event_id == "2026-10-31-hofstra"].wrestler) == set(
+        real[real.event_id == "2026-10-31-hofstra"].wrestler)
+    others = unlogged[unlogged.event_id != "2026-10-31-hofstra"]
+    assert sorted(zip(others.event_id, others.bout)) == [
+        ("2026-11-21-bridgeport-open", "137"), ("2026-11-21-bridgeport-open", "52"),
+        ("2026-11-22-big-red", "159"), ("2026-11-22-big-red", "63"),
+        ("2026-12-12-nassau-open", "1033"), ("2026-12-12-nassau-open", "1054"),
+        ("2026-12-12-nassau-open", "1088"), ("2026-12-12-nassau-open", "1232")]
     assert M[M.how == "FOR"].td_for.isna().all()
+
+
+def test_logged_moves_add_up_to_the_final_score():
+    from stats import scoring
+    from stats.build import on_roster_check
+    from stats.scoring import tally
+    checked = 0
+    for event_id, bouts in scoring.all_bouts(on_roster_check()):
+        if "problems" not in bouts:
+            continue  # the older files were tallied when they were read
+        # Every logged bout's moves add up to Flo's final score; the only problems are unnamed points.
+        assert not bouts.problems.str.contains("add up").any(), event_id
+        checked += len(bouts)
+    assert checked == 96
+    # A penalty logged on the side that committed it goes to the other wrestler.
+    c = tally("t.TD3 b.E1 b.[Penalty 1]1 b.S b.E1 t.S b.RT1", "4", "3")
+    assert (c["td_top"], c["pts_top"], c["pts_bottom"], c["problems"]) == (1, 4, 3, [])
+    # +3 with no move name could be a takedown or a near fall.
+    assert tally("b.[+3]3 t.[+1]1 b.[+3]3 t.[+1]1", "2", "6")["problems"]
+    # A -4 that only takes back penalty points leaves the takedowns alone; one that could undo a takedown doesn't.
+    assert not tally("t.TD3 t.[+1]1 t.[+1]1 t.[+2]2 t.[-4] t.TD3", "6", "0")["problems"]
+    assert tally("t.TD3 t.TD3 t.[+1]1 t.[+1]1 t.RT1 t.N3 t.N2 t.[-4]", "10", "0")["problems"]
+    # Moves that don't reach the final score mean the log is missing something.
+    assert tally("t.TD3", "5", "0")["problems"]
 
 
 def test_takedown_totals():
     g = S.loc["Brendan Gilchrist"]
-    assert (g.takedowns, g.takedowns_allowed, g.td_matches) == (6, 12, 4)
+    assert (g.takedowns, g.td_matches, g.td_missing) == (16, 8, 1)  # every match but the Hofstra dual
     o = S.loc["Owen Anderson"]
-    assert (o.takedowns, o.takedowns_allowed, o.td_matches) == (0, 11, 6)
+    assert (o.takedowns, o.td_matches, o.td_missing) == (0, 6, 0)
+    t = team_stats(M)
+    assert (t["takedowns"], t["td_bouts"], t["bouts"]) == (137, 251, 269)
     # A bout between teammates gives one wrestler's takedowns to the other as takedowns allowed.
     a = M[(M.bout == "31") & (M.event_id == "2026-11-22-big-red")].set_index("wrestler")
     assert a.loc["Jack DiBenedetto", "td_for"] == a.loc["Connor MacDonald", "td_against"]
+
+
+def test_medical_forfeit_after_wrestling_is_an_injury_default():
+    h = M[(M.event_id == "2026-12-12-scott-viera-open") & (M.bout == "45")].iloc[0]
+    assert (h.wrestler, h.result, h.how, h.td_for) == ("Ryan Hayes", "L", "INJ", 1)
+    assert S.loc["Ryan Hayes"].record == "2-3"
 
 
 def test_team_leaders():
     from stats.compute import leaders
     lead = leaders(wrestler_stats(M))
     assert lead["total_wins"] == {"Brendan Gilchrist"}
-    # Takedowns only exist for the matches Flo logged move by move, so they don't get a crown.
-    assert "takedowns" not in lead and "td_per_match" not in lead
+    assert lead["takedowns"] == {"Brendan Gilchrist"}
+    # TD/match needs 5 logged matches.
+    assert lead["td_per_match"] == {"AJ Falcone"} and S.loc["AJ Falcone"].td_matches >= 5
     assert lead["tech_falls"] == {"Anthony Clem"}
     assert lead["falls"] == {"John Hildebrandt"}
     assert lead["win_pct"] == {"AJ Falcone", "Brendan Gilchrist"}  # ties all get a crown
     # Rate stats need 5 matches.
     assert all(S.loc[w].matches >= 5 for w in lead["win_pct"] | lead["bonus_pct"] | lead["net_team_pts_per_match"])
+    assert lead["falls"] == {"John Hildebrandt"} and lead["tech_falls"] == {"Anthony Clem"}

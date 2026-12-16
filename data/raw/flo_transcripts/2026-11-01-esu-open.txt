@@ -1,0 +1,13 @@
+# FloWrestling bout panels, ESU Open 2026 (Nov 1, 2026). Source: https://www.flowrestling.org/events/16133818/brackets (click each Sacred Heart bout)
+# bout|top wrestler|top team|W if top won|bottom wrestler|bottom team|W if bottom won|result|top score|bottom score|scoring moves
+# Moves: t./b. = top/bottom wrestler. TD takedown, E escape, R reversal, N near fall, RT riding time (with points),
+# S stalling, P penalty, C caution (no points). [..] = entered without a move name, as Flo shows it (+1, +3, -4, Injury).
+# Choices (top/bottom/neutral/defer) are left out.
+317|Anthony Clem|Sacred Heart||Anthony Mucci|Pittsburgh-Johnstown|W|MD|0|8|b.TD3 b.E1 b.TD3 b.RT1
+206|Anthony Clem|Sacred Heart|W|Rahul Raghuram|Pittsburgh-Johnstown||DEC|7|3|t.TD3 b.E1 t.TD3 b.E1 b.E1 t.S t.E1
+70|Anthony Clem|Sacred Heart|W|Noah Reyes|Union College of Union County, NJ||TF 1:32|15|0|t.TD3 t.N3 t.N2 t.N4 t.N3
+356|Anthony Clem|Sacred Heart||Samuel Wolford|NAPS||TF 5:50|0|15|b.TD3 b.N4 t.S b.N4 t.S b.[+1]1 b.S b.TD3
+9|Samuel Wolford|NAPS|W|William Schmitt|Sacred Heart||TF 0:45|18|1|t.TD3 t.N4 t.N4 b.E1 t.TD3 t.N4
+280|William Schmitt|Sacred Heart||Matt Griffin|The College of New Jersey|W|M FOR|0|0|
+213|Anthony De Pasqua|East Stroudsburg||William Schmitt|Sacred Heart|W|DEC|7|8|t.TD3 b.E1 b.E1 t.S b.TD3 b.TD3 t.E1 t.TD3
+154|William Schmitt|Sacred Heart|W|Noah Reyes|Union College of Union County, NJ||MD|18|5|t.TD3 b.E1 t.TD3 b.E1 t.TD3 t.N2 b.E1 t.TD3 b.E1 t.TD3 b.E1 t.RT1
