@@ -104,8 +104,7 @@ st.markdown("<h2>Every wrestler</h2>", unsafe_allow_html=True)
 SORTS = {"Wins": ["total_wins", "wins", "win_pct"], "Matches": ["total_matches", "total_wins"],
          "Pins": ["falls", "wins"], "Tech falls": ["tech_falls", "wins"], "Takedowns": ["takedowns", "td_per_match"],
          "Takedowns per match": ["td_per_match", "takedowns"], "Win %": ["win_pct", "wins"],
-         "Bonus %": ["bonus_pct", "wins"], "Net team points per match": ["net_team_pts_per_match", "wins"],
-         "Weight": ["main_weight"]}
+         "Bonus %": ["bonus_pct", "wins"], "Weight": ["main_weight"]}
 c1, c2, c3 = st.columns([1.6, 1.4, 1.4])
 sort_by = c1.selectbox("Sort by", list(SORTS))
 weight_opts = ["All weights"] + [str(w) for w in sorted(matches.weight.unique())]
@@ -170,18 +169,16 @@ for r in view.itertuples():
         f'<td class="{cls("majors", r)}">{"" if none else r.majors}</td>'
         f'<td class="{cls("decisions", r)}">{"" if none else r.decisions}</td>'
         f'<td class="{cls("bonus_pct", r)}">{fmt(r.bonus_pct, "%")}</td>'
-        f'<td class="{cls("td_per_match", r)}">{fmt(r.td_per_match)}</td>'
-        f'<td class="{cls("net_team_pts_per_match", r)}">{net(r.net_team_pts_per_match)}</td></tr>')
+        f'<td class="{cls("td_per_match", r)}">{fmt(r.td_per_match)}</td></tr>')
 st.markdown(f"""<div class="scroll"><table class="rk wide"><thead><tr><th>Wrestler</th><th>Wt</th>
 <th class="num">Matches</th><th class="num">Wins</th><th class="num">Pins</th><th class="num">Tech</th><th class="num">TDs</th>
 <th>Record</th><th>No forfeits</th><th class="num">Win %</th><th class="num">Major</th><th class="num">Dec</th>
-<th class="num">Bonus %</th><th class="num">TD/match</th><th class="num">Net/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<th class="num">Bonus %</th><th class="num">TD/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note"><span class="crown"></span>The crown marks the team leader in that stat, with ties all shown. Percentages and
 per-match stats only count wrestlers with at least {MIN_MATCHES} matches. Matches, Wins and Record count forfeits, like an
 official record, and Win % comes from that record. No forfeits is the record from matches actually wrestled, and Bonus % and
-the other rates use only those. Bonus % is pins, tech falls and majors divided by matches. Net/match is dual team points
-scored minus team points given up, per match (pin 6, tech 5, major 4, decision 3). Records include opens, even when a
-wrestler entered unattached.</p>
+the other rates use only those. Bonus % is pins, tech falls and majors divided by matches. Records include opens, even
+when a wrestler entered unattached.</p>
 <p class="note">TDs are takedowns scored, counted from FloWrestling's move-by-move log of each match. {team['td_bouts']} of
 the {team['bouts']} bouts against other teams have a log. The Hofstra dual was never logged, and a few bouts are left out
 because the scorer entered points without saying what they were for. <b>*</b> means some of his matches aren't logged
@@ -241,14 +238,15 @@ Duals {s.dual_record} &nbsp; Tournaments {s.tournament_record} &nbsp; Opens {s.o
 <div><div class="v">{s.tech_falls}</div><div class="k">Tech falls</div></div>
 <div><div class="v">{"–" if pd.isna(s.takedowns) else int(s.takedowns)}</div><div class="k">Takedowns</div></div>
 <div><div class="v">{fmt(s.td_per_match) or "–"}</div><div class="k">Takedowns per match</div></div>
-<div><div class="v">{s.majors}</div><div class="k">Majors</div></div>
 <div><div class="v">{fmt(s.bonus_pct, "%") or "0%"}</div><div class="k">Bonus %</div></div>
+<div><div class="v">{net(s.net_team_pts_per_match)}</div><div class="k">Net team pts / match</div></div>
 </div>
 <div style="margin-top:1rem" class="legend">How he won</div>{wins_bar}
 <div class="legend">{key(W_PARTS)}</div>
 <div style="margin-top:.6rem" class="legend">How he lost</div>{loss_bar}
 <div class="legend">{key(L_PARTS)}</div>
-<div class="legend" style="margin-top:.6rem">{td_line}</div>
+<div class="legend" style="margin-top:.6rem">{td_line} Net team pts / match is dual team points he scored minus points
+he gave up, per match (pin 6, tech 5, major 4, decision 3).</div>
 </div></div>""", unsafe_allow_html=True)
 
 
