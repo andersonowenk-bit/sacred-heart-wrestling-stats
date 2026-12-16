@@ -14,7 +14,7 @@ for _name in ("parse", "build", "compute"):
     importlib.reload(importlib.import_module(f"stats.{_name}"))
 
 from stats.build import DATA
-from stats.compute import MIN_MATCHES, leaders, load_matches, team_stats, wrestler_stats
+from stats.compute import MIN_MATCHES, SCORING, leaders, load_matches, team_stats, wrestler_stats
 
 st.set_page_config(page_title="Sacred Heart Wrestling Stats", layout="wide")
 RED, GREEN, NAVY, GRAY = "#C8102E", "#00843D", "#14284B", "#8A94A3"
@@ -31,7 +31,7 @@ h1, h2, h3 {{ font-family: 'Barlow Condensed', sans-serif; }}
   border-bottom: 6px solid {RED}; box-shadow: inset 0 -6px 0 {GREEN}; margin-bottom: 1.5rem; }}
 .masthead h1 {{ color: #fff; font-size: 2.6rem; font-weight: 700; margin: 0; line-height: 1; padding: 0; }}
 .masthead p {{ color: #C9D1DB; margin: .45rem 0 0; }}
-.tiles {{ display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin-bottom: 1.8rem; }}
+.tiles {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: 1.8rem; }}
 .tile {{ background: #fff; border: 1px solid #C9D1DB; border-left: 6px solid var(--c); border-radius: 4px; padding: .8rem 1rem; }}
 .tile .big {{ font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 700; line-height: 1; }}
 .tile .lbl {{ color: #4A5563; margin-top: .25rem; font-size: .92rem; }}
@@ -94,7 +94,6 @@ st.markdown('<div class="tiles">'
             + tile(f"{team['wins']}-{team['losses']}", f"Bouts vs. other teams, no forfeits ({team['win_pct']}%)", NAVY)
             + tile(team['falls'] + team['tech_falls'] + team['majors'],
                    f"Bonus wins: {team['falls']} falls, {team['tech_falls']} tech falls, {team['majors']} majors", GREEN)
-            + tile(team['takedowns'], f"Takedowns in {team['td_bouts']} tournament bouts", "#3A5A8C")
             + tile(team['wrestlers_used'], f"Wrestlers who have competed (of {len(stats)} on the roster)", GRAY)
             + "</div>", unsafe_allow_html=True)
 
@@ -102,8 +101,7 @@ st.markdown('<div class="tiles">'
 st.markdown("<h2>Every wrestler</h2>", unsafe_allow_html=True)
 SORTS = {"Wins": ["total_wins", "wins", "win_pct"], "Win %": ["win_pct", "wins"], "Bonus %": ["bonus_pct", "wins"],
          "Falls": ["falls", "wins"], "Net team points per match": ["net_team_pts_per_match", "wins"],
-         "Matches": ["matches", "wins"], "Weight": ["main_weight"], "Takedowns": ["takedowns", "td_per_match"],
-         "Takedowns per match": ["td_per_match", "takedowns"]}
+         "Matches": ["matches", "wins"], "Weight": ["main_weight"]}
 c1, c2, c3 = st.columns([1.6, 1.4, 1.4])
 sort_by = c1.selectbox("Sort by", list(SORTS))
 weight_opts = ["All weights"] + [str(w) for w in sorted(matches.weight.unique())]
@@ -133,12 +131,6 @@ def net(v):
     return f'<span style="color:{GREEN if v > 0 else RED}">{v:+.2f}</span>'
 
 
-def td(r):
-    if r.takedowns is None or pd.isna(r.takedowns):
-        return ""
-    return str(int(r.takedowns))
-
-
 lead = leaders(stats)
 
 
@@ -160,19 +152,15 @@ for r in view.itertuples():
         f'<td class="{cls("majors", r)}">{"" if none else r.majors}</td>'
         f'<td class="{cls("decisions", r)}">{"" if none else r.decisions}</td>'
         f'<td class="{cls("bonus_pct", r)}">{fmt(r.bonus_pct, "%")}</td>'
-        f'<td class="{cls("net_team_pts_per_match", r)}">{net(r.net_team_pts_per_match)}</td>'
-        f'<td class="{cls("takedowns", r)}">{td(r)}</td>'
-        f'<td class="{cls("td_per_match", r)}">{fmt(r.td_per_match) or ""}</td></tr>')
+        f'<td class="{cls("net_team_pts_per_match", r)}">{net(r.net_team_pts_per_match)}</td></tr>')
 st.markdown(f"""<div class="scroll"><table class="rk wide"><thead><tr><th>Wrestler</th><th>Wt</th><th>Record</th><th>No forfeits</th>
 <th class="num">Win %</th><th class="num">Falls</th><th class="num">Tech</th><th class="num">Major</th>
-<th class="num">Dec</th><th class="num">Bonus %</th><th class="num">Net/match</th>
-<th class="num">TDs</th><th class="num">TD/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<th class="num">Dec</th><th class="num">Bonus %</th><th class="num">Net/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note"><span class="crown"></span>The crown marks the team leader in that stat, with ties all shown. Percentages and
 per-match stats only count wrestlers with at least {MIN_MATCHES} matches. Record counts forfeits, like an official record. Win % comes from that record. No forfeits is the record from
 matches actually wrestled, and Bonus % and the other rates use only those. Bonus % is falls, tech falls and majors
 divided by matches. Net/match is dual team points scored minus team points given up, per match
-(fall 6, tech 5, major 4, decision 3). TDs are takedowns scored, from FloWrestling's match scoring for tournament bouts.
-Duals and opens aren't counted there yet. Records include opens, even when a wrestler entered unattached.</p>""",
+(fall 6, tech 5, major 4, decision 3). Records include opens, even when a wrestler entered unattached.</p>""",
             unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- one wrestler
@@ -206,8 +194,6 @@ L_PARTS = [("Pinned", s.pinned, RED), ("Teched", s.teched, "#E0596E"), ("Majored
 wins_bar = bar([(s.falls, NAVY), (s.tech_falls, "#3A5A8C"), (s.majors, GREEN), (s.decisions, "#7FBF9A"),
                 (s.other_wins, GRAY)])
 loss_bar = bar([(s.pinned, RED), (s.teched, "#E0596E"), (s.majored, "#F0A0AC"), (s.lost_by_dec, "#F6D3D9")])
-td_line = (f"{int(s.takedowns)} in {s.td_matches} tournament matches Flo scored. Escapes {int(s.escapes)}, reversals {int(s.reversals)}, near falls {int(s.near_falls)}"
-           if pd.notna(s.takedowns) else "none of his matches were scored on FloWrestling")
 st.markdown(f"""<div class="card"><div>
 <div class="name">{escape(pick)}</div>
 <div class="meta">{escape(s.year)} &nbsp; Weight {escape(str(s.weights))}</div>
@@ -220,7 +206,7 @@ Duals {s.dual_record} &nbsp; Tournaments {s.tournament_record} &nbsp; Opens {s.o
 <div><div class="v">{s.majors}</div><div class="k">Majors</div></div>
 <div><div class="v">{s.decisions}</div><div class="k">Decisions</div></div>
 <div><div class="v">{fmt(s.bonus_pct, "%") or "0%"}</div><div class="k">Bonus %</div></div>
-<div><div class="v">{fmt(s.td_per_match) or "–"}</div><div class="k">Takedowns per match</div></div>
+<div><div class="v">{fmt(s.bonus_share_of_wins, "%") or "–"}</div><div class="k">Wins with bonus</div></div>
 <div><div class="v">{net(s.net_team_pts_per_match)}</div><div class="k">Net team pts / match</div></div>
 <div><div class="v">{s.matches}</div><div class="k">Matches, no forfeits</div></div>
 </div>
@@ -228,7 +214,6 @@ Duals {s.dual_record} &nbsp; Tournaments {s.tournament_record} &nbsp; Opens {s.o
 <div class="legend">{key(W_PARTS)}</div>
 <div style="margin-top:.6rem" class="legend">How he lost</div>{loss_bar}
 <div class="legend">{key(L_PARTS)}</div>
-<div class="legend" style="margin-top:.6rem">Takedowns: {td_line}.</div>
 </div></div>""", unsafe_allow_html=True)
 
 
@@ -254,11 +239,10 @@ def detail(r):
 log_rows = "".join(
     f'<tr><td>{pd.Timestamp(r.date).strftime("%b %-d")}</td><td>{escape(r.event)}</td><td>{r.weight}</td>'
     f'<td>{result_cell(r)}</td><td>{HOW.get(r.how, r.how)}</td><td>{detail(r)}</td>'
-    f'<td>{"" if pd.isna(r.td_for) else int(r.td_for)}</td>'
     f'<td>{escape(r.opponent)} <span class="yr">{escape(r.opponent_team)}</span></td></tr>'
     for r in log.itertuples())
 st.markdown(f"""<div class="scroll"><table class="rk"><thead><tr><th>Date</th><th>Event</th><th>Wt</th><th></th>
-<th>How</th><th>Score</th><th>TDs</th><th>Opponent</th></tr></thead><tbody>{log_rows}</tbody></table></div>""",
+<th>How</th><th>Score</th><th>Opponent</th></tr></thead><tbody>{log_rows}</tbody></table></div>""",
             unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- duals
@@ -279,11 +263,13 @@ st.markdown(f"""<div class="scroll"><table class="rk"><thead><tr><th>Date</th><t
 # ---------------------------------------------------------------- downloads and notes
 st.markdown('<h2 style="margin-top:2rem">Data</h2>', unsafe_allow_html=True)
 d1, d2 = st.columns(2)
-# The downloads match the page: takedowns given up aren't shown, so they aren't in the files either.
-d1.download_button("Download wrestler stats (CSV)",
-                   stats.drop(columns=["takedowns_allowed", "td_allowed_per_match"]).to_csv(index=False),
+# The downloads match the page. Takedowns and other scoring moves only exist for the matches FloWrestling
+# logged move by move, so they aren't complete season numbers and stay out of the files.
+NOT_SHOWN = ["td_matches", "takedowns", "takedowns_allowed", "td_per_match", "td_allowed_per_match",
+             "escapes", "reversals", "near_falls", "near_falls_allowed"]
+d1.download_button("Download wrestler stats (CSV)", stats.drop(columns=NOT_SHOWN).to_csv(index=False),
                    "shu_wrestler_stats.csv", "text/csv")
-d2.download_button("Download every bout (CSV)", matches.drop(columns=["td_against"]).to_csv(index=False),
+d2.download_button("Download every bout (CSV)", matches.drop(columns=SCORING).to_csv(index=False),
                    "shu_bouts.csv", "text/csv")
 src = "".join(f'<li>{escape(e.name)}: <a href="{e.source}" target="_blank">{escape(e.source.split("/")[2])}</a></li>'
               for e in events.itertuples())

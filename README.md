@@ -1,12 +1,12 @@
 # Sacred Heart Wrestling Stats
 
-Season stats for every wrestler on the Sacred Heart men's wrestling roster: record with and without forfeits, falls, tech falls, majors, decisions, bonus rate, takedowns, and team points per match. Built for our coaching staff by a wrestler on the team.
+Season stats for every wrestler on the Sacred Heart men's wrestling roster: record with and without forfeits, falls, tech falls, majors, decisions, bonus rate, and team points per match. Built for our coaching staff by a wrestler on the team.
 
 **Live dashboard:** [shu-wrestling-stats.streamlit.app](https://shu-wrestling-stats.streamlit.app)
 
 ## What's in it
 
-- Every wrestler on the 2026-27 roster, with their record (with and without forfeits), win %, wins by fall, tech fall, major and decision, bonus %, takedowns, and net team points per match.
+- Every wrestler on the 2026-27 roster, with their record (with and without forfeits), win %, wins by fall, tech fall, major and decision, bonus %, and net team points per match.
 - A page for each wrestler with how he won, how he lost, and every match he's wrestled this season.
 - The dual meet results, with links to the box scores.
 - Downloads of the full stats table and every bout as CSV files.
@@ -27,9 +27,11 @@ Season stats for every wrestler on the Sacred Heart men's wrestling roster: reco
 - **Tournaments and opens:** FloWrestling results (Results, Team tab, Sacred Heart, Text layout), pasted into `data/raw/flo/<event_id>.txt`.
 - **Roster:** sacredheartpioneers.com, in `data/roster.csv`.
 
-- **Takedowns, escapes, reversals, near falls:** FloWrestling's match scoring. Clicking a bout on an event's Results page opens a panel with every scoring move. Those counts are saved per bout in `data/raw/flo_scoring/<event_id>.txt`.
+## Why there are no takedowns
 
-Takedowns are only counted for tournament bouts so far. Duals and opens aren't in the takedown numbers yet. Two Big Red bouts are left out because the scorer entered points without naming the move (+3, +4), so takedowns can't be told apart from near falls. Dual takedowns can be added by hand in `data/takedowns.csv` (`event_id,wrestler,opponent,td_for,td_against`) if someone logs them from film.
+The site doesn't show takedowns. FloWrestling only logs them move by move at some events (so far the Journeymen, Big Red and Cliff Keen tournaments), not at duals or opens, so any takedown number would cover only part of each wrestler's season. That log is also only as good as whoever ran the scoring table.
+
+The move-by-move counts that do exist are kept in `data/raw/flo_scoring/<event_id>.txt` and in `data/matches.csv`, in case every event gets covered later (for example by logging duals from film in `data/takedowns.csv`).
 
 ## Add new results
 

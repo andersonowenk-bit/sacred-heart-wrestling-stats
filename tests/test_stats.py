@@ -126,9 +126,10 @@ def test_team_leaders():
     from stats.compute import leaders
     lead = leaders(wrestler_stats(M))
     assert lead["total_wins"] == {"Brendan Gilchrist"}
-    assert lead["takedowns"] == {"Jake Samuels"}
+    # Takedowns only exist for the matches Flo logged move by move, so they don't get a crown.
+    assert "takedowns" not in lead and "td_per_match" not in lead
     assert lead["tech_falls"] == {"Anthony Clem"}
     assert lead["falls"] == {"John Hildebrandt"}
     assert lead["win_pct"] == {"AJ Falcone", "Brendan Gilchrist"}  # ties all get a crown
-    # Rate stats need 5 matches: Gilchrist has the best TD/match but only 4 scored matches.
-    assert "Brendan Gilchrist" not in lead["td_per_match"]
+    # Rate stats need 5 matches.
+    assert all(S.loc[w].matches >= 5 for w in lead["win_pct"] | lead["bonus_pct"] | lead["net_team_pts_per_match"])

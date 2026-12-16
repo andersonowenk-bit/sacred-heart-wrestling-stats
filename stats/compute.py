@@ -112,9 +112,8 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
 MIN_MATCHES = 5
 LEADER_STATS = {
     "total_wins": "count", "wins": "count", "falls": "count", "tech_falls": "count", "majors": "count",
-    "decisions": "count", "takedowns": "count",
+    "decisions": "count",
     "win_pct": "matches", "bonus_pct": "matches", "net_team_pts_per_match": "matches",
-    "td_per_match": "td_matches",
 }
 
 
