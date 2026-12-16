@@ -104,6 +104,33 @@ def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# Columns that get a team leader, and what has to be true for a wrestler to qualify.
+# Counting stats need only a nonzero value. Percentages and per-match stats need MIN_MATCHES,
+# so a guy who went 1-0 doesn't lead win % over a starter.
+MIN_MATCHES = 5
+LEADER_STATS = {
+    "total_wins": "count", "wins": "count", "falls": "count", "tech_falls": "count", "majors": "count",
+    "decisions": "count", "takedowns": "count",
+    "win_pct": "matches", "bonus_pct": "matches", "net_team_pts_per_match": "matches",
+    "td_per_match": "td_matches",
+}
+
+
+def leaders(stats: pd.DataFrame) -> dict:
+    """{stat: set of wrestlers tied for the team lead}. A stat nobody has scored in has no leader."""
+    out = {}
+    for col, rule in LEADER_STATS.items():
+        pool = stats.dropna(subset=[col])
+        if rule != "count":
+            pool = pool[pool[rule] >= MIN_MATCHES]
+        if pool.empty:
+            out[col] = set()
+            continue
+        best = pool[col].max()
+        out[col] = set(pool[pool[col] == best].wrestler) if (rule != "count" or best > 0) else set()
+    return out
+
+
 def team_stats(matches: pd.DataFrame) -> dict:
     events = pd.read_csv(DATA / "events.csv")
     duals = events[events.kind == "dual"]

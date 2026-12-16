@@ -89,3 +89,13 @@ def test_takedown_totals():
     # A bout between teammates gives one wrestler's takedowns to the other as takedowns allowed.
     a = M[(M.bout == "31") & (M.event_id == "2026-11-22-big-red")].set_index("wrestler")
     assert a.loc["Jack DiBenedetto", "td_for"] == a.loc["Connor MacDonald", "td_against"]
+
+
+def test_team_leaders():
+    from stats.compute import leaders
+    lead = leaders(wrestler_stats(M))
+    assert lead["total_wins"] == {"Brendan Gilchrist"}
+    assert lead["takedowns"] == {"Jake Samuels"}
+    assert lead["tech_falls"] == {"Connor MacDonald", "Jake Samuels"}  # ties all get gold
+    # Rate stats need 5 matches: Gilchrist has the best TD/match but only 4 scored matches.
+    assert "Brendan Gilchrist" not in lead["td_per_match"]

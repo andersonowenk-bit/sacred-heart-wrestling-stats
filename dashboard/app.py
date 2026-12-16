@@ -14,10 +14,10 @@ for _name in ("parse", "build", "compute"):
     importlib.reload(importlib.import_module(f"stats.{_name}"))
 
 from stats.build import DATA
-from stats.compute import load_matches, team_stats, wrestler_stats
+from stats.compute import MIN_MATCHES, leaders, load_matches, team_stats, wrestler_stats
 
 st.set_page_config(page_title="Sacred Heart Wrestling Stats", layout="wide")
-RED, GREEN, NAVY, GRAY = "#C8102E", "#00843D", "#14284B", "#8A94A3"
+RED, GREEN, NAVY, GRAY, GOLD = "#C8102E", "#00843D", "#14284B", "#8A94A3", "#F5D06F"
 HOW = {"FALL": "Fall", "TF": "Tech fall", "MD": "Major", "DEC": "Decision", "FOR": "Forfeit",
        "INJ": "Injury default", "DQ": "DQ", "DFF": "Double forfeit"}
 
@@ -43,6 +43,8 @@ table.rk.wide td:first-child, table.rk.wide th:first-child {{ position: sticky; 
 table.rk td.big {{ font-family: 'Barlow Condensed', sans-serif; font-size: 1.12rem; font-weight: 600; }}
 table.rk td.num, table.rk th.num {{ text-align: right; }}
 table.rk tr.none td {{ color: {GRAY}; }}
+table.rk td.lead {{ background: {GOLD}; font-weight: 700; }}
+.gold {{ display: inline-block; width: .8rem; height: .8rem; background: {GOLD}; border-radius: 2px; vertical-align: -1px; }}
 .yr {{ color: {GRAY}; font-size: .85rem; margin-left: .3rem; }}
 .dot {{ display: inline-block; width: 1.25rem; height: 1.25rem; line-height: 1.25rem; margin-right: 4px;
   text-align: center; color: #fff; font-size: .72rem; font-weight: 600; border-radius: 2px; }}
@@ -130,6 +132,13 @@ def td(r):
     return str(int(r.takedowns))
 
 
+lead = leaders(stats)
+
+
+def cls(col, r, base="num"):
+    return f'{base} lead' if r.wrestler in lead.get(col, ()) else base
+
+
 rows = []
 for r in view.itertuples():
     none = r.matches == 0 and not (r.forfeit_wins or r.forfeit_losses)
@@ -137,16 +146,22 @@ for r in view.itertuples():
     nf = "" if none else r.record_no_forfeits
     rows.append(
         f'<tr class="{"none" if none else ""}"><td>{escape(r.wrestler)}<span class="yr">{escape(r.year)}</span></td>'
-        f'<td>{escape(str(r.weights))}</td><td class="big">{rec}</td><td>{nf}</td><td class="num">{fmt(r.win_pct, "%")}</td>'
-        f'<td class="num">{"" if none else r.falls}</td><td class="num">{"" if none else r.tech_falls}</td>'
-        f'<td class="num">{"" if none else r.majors}</td><td class="num">{"" if none else r.decisions}</td>'
-        f'<td class="num">{fmt(r.bonus_pct, "%")}</td>'
-        f'<td class="num">{net(r.net_team_pts_per_match)}</td><td class="num">{td(r)}</td><td class="num">{fmt(r.td_per_match) or ""}</td></tr>')
+        f'<td>{escape(str(r.weights))}</td><td class="{cls("total_wins", r, "big")}">{rec}</td>'
+        f'<td class="{cls("wins", r, "")}">{nf}</td><td class="{cls("win_pct", r)}">{fmt(r.win_pct, "%")}</td>'
+        f'<td class="{cls("falls", r)}">{"" if none else r.falls}</td>'
+        f'<td class="{cls("tech_falls", r)}">{"" if none else r.tech_falls}</td>'
+        f'<td class="{cls("majors", r)}">{"" if none else r.majors}</td>'
+        f'<td class="{cls("decisions", r)}">{"" if none else r.decisions}</td>'
+        f'<td class="{cls("bonus_pct", r)}">{fmt(r.bonus_pct, "%")}</td>'
+        f'<td class="{cls("net_team_pts_per_match", r)}">{net(r.net_team_pts_per_match)}</td>'
+        f'<td class="{cls("takedowns", r)}">{td(r)}</td>'
+        f'<td class="{cls("td_per_match", r)}">{fmt(r.td_per_match) or ""}</td></tr>')
 st.markdown(f"""<div class="scroll"><table class="rk wide"><thead><tr><th>Wrestler</th><th>Wt</th><th>Record</th><th>No forfeits</th>
 <th class="num">Win %</th><th class="num">Falls</th><th class="num">Tech</th><th class="num">Major</th>
 <th class="num">Dec</th><th class="num">Bonus %</th><th class="num">Net/match</th>
 <th class="num">TDs</th><th class="num">TD/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<p class="note">Record counts forfeits, like an official record. Win % comes from that record. No forfeits is the record from
+<p class="note"><span class="gold"></span> Gold is the team leader in that stat, with ties all shown. Percentages and
+per-match stats only count wrestlers with at least {MIN_MATCHES} matches. Record counts forfeits, like an official record. Win % comes from that record. No forfeits is the record from
 matches actually wrestled, and Bonus % and the other rates use only those. Bonus % is falls, tech falls and majors
 divided by matches. Net/match is dual team points scored minus team points given up, per match
 (fall 6, tech 5, major 4, decision 3). TDs are takedowns scored, from FloWrestling's match scoring for tournament bouts.
