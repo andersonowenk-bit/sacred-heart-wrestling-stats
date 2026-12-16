@@ -1,12 +1,12 @@
 # Sacred Heart Wrestling Stats
 
-Season stats for every wrestler on the Sacred Heart men's wrestling roster: record with and without forfeits, falls, tech falls, majors, decisions, bonus rate, takedowns, how often each guy gets pinned, and team points per match. Built for our coaching staff by a wrestler on the team.
+Season stats for every wrestler on the Sacred Heart men's wrestling roster: record with and without forfeits, falls, tech falls, majors, decisions, bonus rate, takedowns, and team points per match. Built for our coaching staff by a wrestler on the team.
 
 **Live dashboard:** [shu-wrestling-stats.streamlit.app](https://shu-wrestling-stats.streamlit.app)
 
 ## What's in it
 
-- Every wrestler on the 2026-27 roster, with their record (with and without forfeits), win %, wins by fall, tech fall, major and decision, bonus %, takedowns scored and given up, times pinned, and net team points per match.
+- Every wrestler on the 2026-27 roster, with their record (with and without forfeits), win %, wins by fall, tech fall, major and decision, bonus %, takedowns scored and given up, and net team points per match.
 - A page for each wrestler with how he won, how he lost, and every match he's wrestled this season.
 - The dual meet results, with links to the box scores.
 - Downloads of the full stats table and every bout as CSV files.

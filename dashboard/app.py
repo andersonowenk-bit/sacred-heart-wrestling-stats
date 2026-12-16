@@ -141,11 +141,11 @@ for r in view.itertuples():
         f'<td>{escape(str(r.weights))}</td><td class="big">{rec}</td><td>{nf}</td><td class="num">{fmt(r.win_pct, "%")}</td>'
         f'<td class="num">{"" if none else r.falls}</td><td class="num">{"" if none else r.tech_falls}</td>'
         f'<td class="num">{"" if none else r.majors}</td><td class="num">{"" if none else r.decisions}</td>'
-        f'<td class="num">{fmt(r.bonus_pct, "%")}</td><td class="num">{"" if none else r.pinned}</td>'
+        f'<td class="num">{fmt(r.bonus_pct, "%")}</td>'
         f'<td class="num">{net(r.net_team_pts_per_match)}</td><td class="num">{td(r)}</td><td class="num">{fmt(r.td_per_match) or ""}</td></tr>')
 st.markdown(f"""<div class="scroll"><table class="rk wide"><thead><tr><th>Wrestler</th><th>Wt</th><th>Record</th><th>No forfeits</th>
 <th class="num">Win %</th><th class="num">Falls</th><th class="num">Tech</th><th class="num">Major</th>
-<th class="num">Dec</th><th class="num">Bonus %</th><th class="num">Pinned</th><th class="num">Net/match</th>
+<th class="num">Dec</th><th class="num">Bonus %</th><th class="num">Net/match</th>
 <th class="num">TDs</th><th class="num">TD/match</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="note">Record counts forfeits, like an official record. No forfeits is the record from matches actually
 wrestled, and Win %, Bonus % and the other rates use only those. Bonus % is falls, tech falls and majors
