@@ -1,0 +1,65 @@
+# Dual meet bout lines copied as written from Sacred Heart's recaps (sacredheartpioneers.com). Normalized into data/duals_bouts.csv.
+
+## 2026-10-31 Hofstra 35, Sacred Heart 7
+## https://sacredheartpioneers.com/news/2026/10/31/mens-wrestling-mens-wrestling-opens-season-with-eiwa-loss-to-hofstra
+285: Brendan Gilchrist (SHU) def. Danny Church (Hofstra), MD, 11-2
+125: Teague Strobel (Hofstra) def. Austin Zimmerman (SHU), Fall (4:37)
+133: Gauge Shipp (Hofstra) def. Braxton Appello (SHU), Dec., 2-0
+141: Laudan Henry (Hofstra) def. John Hildebrandt (SHU), Dec., 4-0
+149: Noah Tapia (Hofstra) def. Felix Lettini (SHU), Fall (3:43)
+157: Zach Reilley (Hofstra) def. John Sheehy (SHU), Fall (5:59)
+165: Jake Slotnick (Hofstra) def. AJ Falcone (SHU), Dec., 7-1
+174: Jayden D'Ambrosio (SHU) def. Frank Volpe (Hofstra), Dec., 10-4
+184: Jaden Simpson (Hofstra) def. Eric Wolf (SHU), MD, 16-3
+197: Will Conlon (Hofstra) def. Henry Downing (SHU), MD, 11-2
+
+## 2026-11-07 Bloomsburg 45, Sacred Heart 0 (Journeymen Duals, Bethlehem PA)
+## https://sacredheartpioneers.com/news/2026/11/7/mens-wrestling-splits-duals-at-journeymen-duals
+125 – Justin Jones (BLM) over  Corey Iannucci (SHU) by Tech Fall, 19-3
+133 – Austin Pollard (BLM) over Anthony Clem (SHU) by Tech Fall, 26-11
+141 – Scotty Johnson (BLM) over John Hildebrandt (SHU) by Major Decision, 9-0
+149 – Jay Chase (BLM) oer Felix Lettini (SHU) by Decision, 4-2
+157 – Michael Turi (BLM) over  John Sheehy (SHU) by Fall (1:08)
+165 – Morgan Schwarz (BLM) over  Anthony Totta (SHU) by Tech Fall, 15-0
+174 – George Johnson (BLM) over Jayden D'Ambrosio (SHU) by Tech Fall, 19-5
+184 – Gavin Hannah (BLM) over Eric Wolf (SHU) by Tech Fall, 15-0
+197 – Wyatt Bush (BLM) over Henry Downing (SHU) by Tech Fall, 15-0
+285 – Mason Rebuck (BLM) over Brendan Gilchrist (SHU) by Decision, 4-1
+
+## 2026-11-07 Sacred Heart 20, LIU 17 (Journeymen Duals, Bethlehem PA), same recap
+125 – Austin Zimmerman (SHU) over Vincent Orandello (LIU) by Decision, 4-2
+133 – Andrew Szamreta (LIU) over Braxton Fries-Appello (SHU) by Tech Fall, 18-0
+141 – John Hildebrandt (SHU) over Brandon Rozanski (LIU) by Decision, 3-2
+149 – Brayden Roberts (LIU) over Felix Lettini (SHU) by Decision
+157 – Jordan Barry (LIU) over John Sheehy (SHU) by Decision, 5-1
+165 – Luke Nieto (LIU) over Ryan Hayes (SHU) by Tech Fall, 25-6
+174 – Jayden D'Ambrosio (SHU) over Jack Valentin (LIU) by Decision, 7-1
+184 – Tyler Hicks (LIU) over Eric Wolf (SHU) by Fall (0:14)
+197 – Kevin Taylor (SHU) over Christian Horeis (LIU) by Decision, 12-5
+285 –Brendan Gilchrist (SHU) over Melvin Whitehead (LIU) by Decision, 4-0
+
+## 2026-11-14 Davidson 34, Sacred Heart 3
+## https://sacredheartpioneers.com/news/2026/11/14/mens-wrestling-mens-wrestling-drops-road-dual-at-davidson
+197 – Dylan Smith (DAV) def. Kevin Taylor (SHU) by Decision, 4-1
+285 – Brendan Gilchrist (SHU) def. DJ Spring II (DAV) by Decision, 10-3
+125 – Koa DeLoach (DAV) def. Austin Zimmerman (SHU) by Decision, 5-1
+133 – Marco Loss (DAV) def. Braxton Fries-Appello (SHU) by DQ
+141 – Cody Trevino (DAV) def. John Hildebrandt (SHU) by Decision, 7-3
+149 – No. 20 Anderson Heap (DAV) def. Joe Tomambe (SHU) by Tech Fall (6:55)
+157 – Tyler-Xavier McKnight (DAV) def. Felix Lettini (SHU) by Decision, 9-5
+165 – No. 26 Bryce Griffin (DAV) def. AJ Falcone (SHU) by Major Decision, 8-0
+174 – Tyson Sherlock (DAV) def. Jayden D'Ambrosio (SHU) by Decision, 6-3
+184 – Cody Kirk (DAV) def. Eric Wolf (SHU) by Tech Fall (5:49)
+
+## 2026-11-22 Sacred Heart 22, Mercyhurst 14
+## https://sacredheartpioneers.com/news/2026/11/22/mens-wrestling-mens-wrestling-opens-home-slate-with-22-14-victory-over-mercyhurst
+285 – Brendan Gilchrist (SHU) won over Zachary Caldwell (MU), Fall
+125 – Austin Zimmerman (SHU) won over Brett Crawford (MU), SV-1, 7-3
+133 – Cael Yanek (MU) won over Anthony Clem (SHU), Dec., 6-3
+141 – Brian Melamud (MU) won over Joe Clem (SHU), Tech Fall, 19-4
+149 – Joe Tornambe (SHU) won over Lane Snyder (MU), Dec., 11-4
+157 – Alias Raby (MU) won over Felix Lettini (MU) Dec., 6-3
+165 – AJ Falcone (SHU) won over Keith Mincin (MU), Major Dec., 11-2
+174 – Justin Bartee (MU) won over Jayden D'Ambrosio (SHU), SV-1, 8-5
+184 – Eridc Wolf (SHU) won over Tre Driggett (MU), SV-1, 6-3
+197 – Kevin Taylor (SHU) won over Julian Burgett (MU), Dec., 3-2

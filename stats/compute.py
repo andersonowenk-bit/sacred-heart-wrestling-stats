@@ -1,0 +1,133 @@
+"""Season stats for every wrestler on the roster, and for the team.
+
+How results count:
+  - Forfeits (FOR) are left out of the record and every rate. They're shown on their own.
+  - Double forfeits (DFF) count for no one.
+  - Injury defaults (INJ) and disqualifications (DQ) are real results and count.
+  - Bonus wins are falls, tech falls and major decisions.
+  - Bonus % = bonus wins / matches, the way WrestleStat shows it.
+  - Team points use dual meet scoring: fall, default or DQ 6, tech fall 5, major 4, decision 3.
+"""
+import pandas as pd
+
+from stats.build import DATA, build, load_roster
+
+DUAL_POINTS = {"FALL": 6, "INJ": 6, "DQ": 6, "FOR": 6, "TF": 5, "MD": 4, "DEC": 3}
+BONUS = {"FALL", "TF", "MD"}
+
+
+def load_matches() -> pd.DataFrame:
+    path = DATA / "matches.csv"
+    df = pd.read_csv(path, dtype={"bout": str}) if path.exists() else build()
+    for col in ("shu_pts", "opp_pts"):
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    return df
+
+
+def load_takedowns() -> pd.DataFrame:
+    td = pd.read_csv(DATA / "takedowns.csv")
+    return td.groupby("wrestler")[["td_for", "td_against"]].sum() if len(td) else pd.DataFrame(
+        columns=["td_for", "td_against"])
+
+
+def pct(n, d):
+    return round(100 * n / d, 1) if d else None
+
+
+def wrestler_stats(matches: pd.DataFrame) -> pd.DataFrame:
+    roster = load_roster()
+    td = load_takedowns()
+    rows = []
+    for r in roster.itertuples():
+        m = matches[matches.wrestler == r.name]
+        real = m[~m.how.isin(["FOR", "DFF"])]
+        wins, losses = real[real.result == "W"], real[real.result == "L"]
+        n = len(real)
+        won = wins.how.value_counts()
+        lost = losses.how.value_counts()
+        bonus = int(sum(won.get(h, 0) for h in BONUS))
+        pts_for = int(sum(DUAL_POINTS[h] for h in wins.how))
+        pts_against = int(sum(DUAL_POINTS[h] for h in losses.how))
+        scored = real.dropna(subset=["shu_pts", "opp_pts"])
+        fw = m[(m.how == "FOR") & (m.result == "W")]
+        fl = m[(m.how == "FOR") & (m.result == "L")]
+        weights = sorted(m.weight.unique())
+        td_for = td.td_for.get(r.name) if r.name in td.index else None
+        td_against = td.td_against.get(r.name) if r.name in td.index else None
+        rows.append({
+            "wrestler": r.name,
+            "year": r.year,
+            "weights": "/".join(str(w) for w in weights) or r.roster_weight,
+            "main_weight": int(m.weight.mode().iloc[0]) if len(m) else None,
+            "matches": n,
+            "wins": len(wins),
+            "losses": len(losses),
+            "win_pct": pct(len(wins), n),
+            "falls": int(won.get("FALL", 0)),
+            "tech_falls": int(won.get("TF", 0)),
+            "majors": int(won.get("MD", 0)),
+            "decisions": int(won.get("DEC", 0)),
+            "other_wins": int(won.get("INJ", 0) + won.get("DQ", 0)),
+            "bonus_wins": bonus,
+            "bonus_pct": pct(bonus, n),
+            "bonus_share_of_wins": pct(bonus, len(wins)),
+            "pinned": int(lost.get("FALL", 0)),
+            "teched": int(lost.get("TF", 0)),
+            "majored": int(lost.get("MD", 0)),
+            "lost_by_dec": int(lost.get("DEC", 0)),
+            "bonus_given_up": int(sum(lost.get(h, 0) for h in BONUS)),
+            "team_pts_for": pts_for,
+            "team_pts_against": pts_against,
+            "net_team_pts_per_match": round((pts_for - pts_against) / n, 2) if n else None,
+            "match_pts_for": int(scored.shu_pts.sum()) if len(scored) else 0,
+            "match_pts_against": int(scored.opp_pts.sum()) if len(scored) else 0,
+            "avg_margin": round((scored.shu_pts - scored.opp_pts).mean(), 1) if len(scored) else None,
+            "dual_record": f"{(real.kind.eq('dual') & real.result.eq('W')).sum()}-"
+                           f"{(real.kind.eq('dual') & real.result.eq('L')).sum()}",
+            "tournament_record": f"{(real.kind.eq('tournament') & real.result.eq('W')).sum()}-"
+                                 f"{(real.kind.eq('tournament') & real.result.eq('L')).sum()}",
+            "forfeit_wins": len(fw),
+            "forfeit_losses": len(fl),
+            "record_with_forfeits": f"{len(wins) + len(fw)}-{len(losses) + len(fl)}",
+            "takedowns": None if td_for is None else int(td_for),
+            "takedowns_allowed": None if td_against is None else int(td_against),
+            "td_per_match": round(td_for / n, 2) if td_for is not None and n else None,
+        })
+    return pd.DataFrame(rows)
+
+
+def team_stats(matches: pd.DataFrame) -> dict:
+    events = pd.read_csv(DATA / "events.csv")
+    duals = events[events.kind == "dual"]
+    real = matches[~matches.how.isin(["FOR", "DFF"])]
+    # A bout between two Sacred Heart wrestlers shows up twice (one W, one L). Count it once.
+    intra = real[real.opponent_team == "Sacred Heart"]
+    outside = real[real.opponent_team != "Sacred Heart"]
+    wins = outside[outside.result == "W"]
+    return {
+        "dual_wins": int((duals.shu_score > duals.opp_score).sum()),
+        "dual_losses": int((duals.shu_score < duals.opp_score).sum()),
+        "events": len(events),
+        "wrestlers_used": int(matches.wrestler.nunique()),
+        "bouts": len(outside),
+        "wins": len(wins),
+        "losses": int((outside.result == "L").sum()),
+        "win_pct": pct(len(wins), len(outside)),
+        "falls": int((wins.how == "FALL").sum()),
+        "tech_falls": int((wins.how == "TF").sum()),
+        "majors": int((wins.how == "MD").sum()),
+        "decisions": int((wins.how == "DEC").sum()),
+        "bonus_pct": pct(int(wins.how.isin(BONUS).sum()), len(outside)),
+        "times_pinned": int(((outside.result == "L") & (outside.how == "FALL")).sum()),
+        "teammate_bouts": len(intra) // 2,
+        "through": matches.date.max(),
+    }
+
+
+if __name__ == "__main__":
+    m = load_matches()
+    s = wrestler_stats(m)
+    cols = ["wrestler", "weights", "wins", "losses", "win_pct", "falls", "tech_falls", "majors",
+            "decisions", "bonus_pct", "net_team_pts_per_match", "record_with_forfeits"]
+    print(s[s.matches > 0].sort_values(["wins", "win_pct"], ascending=False)[cols].to_string(index=False))
+    print(team_stats(m))
